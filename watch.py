@@ -395,7 +395,14 @@ def main():
                     immediate[k] = items
                 elif now_s - float(slot.get('firstTs') or 0) < COALESCE_SEC:
                     slot.setdefault('pending', []).extend(items)
-                    log('%s 同向碎片 %d 笔并入窗口，暂不推' % (k, len(items)))
+                    # 滑动窗口：只要还在成交就顺延，等「停止成交 COALESCE_SEC 秒」才结账。
+                    # 否则持续平仓半小时会每 3 分钟推一条汇总，还是吵。
+                    slot['firstTs'] = now_s
+                    if len(slot['pending']) >= 200:      # 防内存膨胀，攒够先结一次
+                        summaries.append((k, list(slot['pending'])))
+                        co[k] = {'firstTs': now_s, 'pending': []}
+                    log('%s 同向碎片 %d 笔并入窗口（累计 %d），暂不推'
+                        % (k, len(items), len(co[k].get('pending') or [])))
                 else:
                     slot.setdefault('pending', []).extend(items)
                     summaries.append((k, list(slot['pending'])))
