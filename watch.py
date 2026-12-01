@@ -40,6 +40,11 @@ CTX.verify_mode = ssl.CERT_NONE
 
 POLL = int(os.environ.get('AYAO_POLL_SEC', '15'))
 MAX_HOURS = float(os.environ.get('AYAO_MAX_HOURS', '5.6'))
+# ⚠️ 2026-12-01：跟单账户分批平仓时，一笔大单会被拆成几十笔碎片成交（实测 16 分钟 30 笔
+#   1000PEPEUSDT 平多），原来每笔推一条 → 微信被刷屏，用户以为"卡住了一直推同一条"。
+#   现在同币种同方向在 COALESCE_SEC 秒内的碎片成交合并成 1 条推；窗口内后续的成交不丢，
+#   等窗口到期时补一条汇总（"同向 N 笔合并"）。
+COALESCE_SEC = int(os.environ.get('AYAO_COALESCE_SEC', '180'))
 TOKEN = os.environ.get('WXPUSHER_TOKEN', '').strip()
 UID = os.environ.get('WXPUSHER_UID', '').strip()
 
@@ -193,6 +198,9 @@ def load_state():
 
 
 def save_state(st):
+    # seen 在内存里是 set，json 不能直接序列化（首次初始化时最容易踩到）
+    if isinstance(st.get('seen'), set):
+        st['seen'] = list(st['seen'])
     st['updated'] = datetime.now(CST).strftime('%Y-%m-%d %H:%M:%S')
     st['lastPoll'] = int(time.time() * 1000)
     # 原子写：先写临时文件再替换，避免进程被取消时留下半截 JSON
@@ -232,15 +240,59 @@ def key_of(o):
     return '%s|%s|%s|%s' % (o.get('orderTime'), o.get('symbol'), o.get('side'), o.get('executedQty'))
 
 
+def agg_key(o):
+    """聚合键：币种 + 动作（开多/平多/开空/平空）。
+    分批平仓的碎片成交全是同一个键，合并成一条推。"""
+    return '%s|%s' % (o.get('symbol') or '', classify(o.get('side'), o.get('positionSide'))[0])
+
+
+def merge_items(items):
+    """把同一币种同一方向的多笔碎片成交合成 1 条：
+    数量相加、均价按成交量加权、盈亏相加、时间取最后一笔。"""
+    qty = 0.0
+    val = 0.0
+    pnl = 0.0
+    last = 0
+    for it in items:
+        try:
+            q = float(it.get('executedQty') or 0)
+        except Exception:
+            q = 0.0
+        try:
+            p = float(it.get('avgPrice') or 0)
+        except Exception:
+            p = 0.0
+        try:
+            r = float(it.get('totalPnl') or 0)
+        except Exception:
+            r = 0.0
+        qty += q
+        val += q * p
+        pnl += r
+        try:
+            last = max(last, int(it.get('orderTime') or it.get('orderUpdateTime') or 0))
+        except Exception:
+            pass
+    m = dict(items[-1])
+    m['executedQty'] = qty
+    m['avgPrice'] = (val / qty) if qty else 0
+    m['totalPnl'] = pnl
+    if last:
+        m['orderTime'] = last
+    return m
+
+
 def pick_fresh(orders, last_ts, seen, now_ms, window_ms=600000):
     """挑出需要推送的新订单：
-    1) orderTime 晚于游标  2) 不在已推集合  3) 发生在最近 window 内（防重启补推历史）
+    1) orderTime 不早于游标（`>=`：同一毫秒的多笔也要各推一次，靠 seen 去重）
+    2) 不在已推集合  3) 发生在最近 window 内（防重启补推历史）
     """
     cutoff = now_ms - window_ms
     fresh = []
     for o in orders:
         ot = int(o.get('orderTime') or 0)
-        if ot > last_ts and key_of(o) not in seen and ot > cutoff:
+        k = key_of(o)
+        if ot >= last_ts and k not in seen and ot > cutoff:
             fresh.append(o)
     fresh.sort(key=lambda x: int(x.get('orderTime') or 0))
     return fresh
@@ -253,10 +305,10 @@ def main():
     first_run = last_ts == 0
 
     if first_run:
-        orders = fetch_orders(10)
+        orders = fetch_orders(50)
         if orders:
             last_ts = max(int(o.get('orderTime') or 0) for o in orders)
-            seen = [key_of(o) for o in orders[:10]]
+            seen = [key_of(o) for o in orders[:50]]
         save_state({'lastTs': last_ts, 'seen': seen, 'note': 'init'})
         log('首次初始化，游标 = %s（不推送历史）' % last_ts)
         # 启动确认（默认不发，避免每 5.6 小时一次噪音；需要时设 AYAO_STARTUP_MSG=1）
@@ -287,14 +339,14 @@ def main():
     # 断档保护：距上次轮询超过 30 分钟说明中间断过，直接跳到最新，避免一次补推几十条
     try:
         last_poll = int(st.get('lastPoll') or 0)
-        newest = fetch_orders(5)
+        newest = fetch_orders(50)
         if newest and last_poll and (time.time() * 1000 - last_poll) > 30 * 60 * 1000:
             nmax = max(int(o.get('orderTime') or 0) for o in newest)
             if nmax > last_ts:
                 gap = int((time.time() * 1000 - last_poll) / 60000)
                 log('检测到断档 %d 分钟，游标直接跳到最新，跳过历史补推' % gap)
                 last_ts = nmax
-                seen = [key_of(o) for o in newest[:10]]
+                seen = [key_of(o) for o in newest[:50]]
                 save_state({'lastTs': last_ts, 'seen': seen, 'note': 'gap-skip',
                             'lastPoll': int(time.time() * 1000)})
                 if TOKEN and UID:
@@ -314,24 +366,82 @@ def main():
         log('断档检查失败（忽略）: %s' % str(e)[:80])
 
     # 启动落盘（仅本地，不写 git）
-    save_state({'lastTs': last_ts, 'seen': seen, 'note': 'start'})
+    save_state({'lastTs': last_ts, 'seen': seen, 'note': 'start',
+                'coalesce': st.get('coalesce') or {}})
 
     while time.time() - t0 < MAX_HOURS * 3600:
         try:
-            orders = fetch_orders(20)
+            orders = fetch_orders(50)
             err_n = 0
-            # 只推「比游标新」且「发生在最近 10 分钟内」的订单，
+            # 只推「不早于游标」且「发生在最近 10 分钟内」的订单，
             # 这样即使任务重启、状态丢失，也不会把历史订单一次性补推出来
             fresh = pick_fresh(orders, last_ts, seen, time.time() * 1000)
-            if fresh:
-                fresh.sort(key=lambda x: int(x.get('orderTime') or 0))
-                log('发现 %d 笔新成交' % len(fresh))
-                for i in range(0, len(fresh), 5):
-                    push(fresh[i:i + 5])
+            now_s = time.time()
+            co = st.get('coalesce') or {}
+            changed = False
+
+            # ---- 按「币种+动作」分组 ----
+            groups = {}
+            for o in fresh:
+                groups.setdefault(agg_key(o), []).append(o)
+
+            immediate = {}   # 每个键的第一批 → 立即推（保证实时）
+            summaries = []   # 窗口到期、窗口内积压的碎片 → 推一条汇总（保证不丢）
+
+            for k, items in groups.items():
+                slot = co.get(k)
+                if slot is None:
+                    co[k] = {'firstTs': now_s, 'pending': []}
+                    immediate[k] = items
+                elif now_s - float(slot.get('firstTs') or 0) < COALESCE_SEC:
+                    slot.setdefault('pending', []).extend(items)
+                    log('%s 同向碎片 %d 笔并入窗口，暂不推' % (k, len(items)))
+                else:
+                    slot.setdefault('pending', []).extend(items)
+                    summaries.append((k, list(slot['pending'])))
+                    co[k] = {'firstTs': now_s, 'pending': []}
+                changed = True
+
+            # ---- 本轮没有新成交、但窗口已到期的键，也要结账 ----
+            for k in list(co.keys()):
+                if k in groups:
+                    continue
+                slot = co[k]
+                pend = slot.get('pending') or []
+                if pend and now_s - float(slot.get('firstTs') or 0) >= COALESCE_SEC:
+                    summaries.append((k, list(pend)))
+                    co[k] = {'firstTs': now_s, 'pending': []}
+                    changed = True
+
+            # ---- 清理长时间空的窗口 ----
+            for k in list(co.keys()):
+                if (not co[k].get('pending')) and \
+                        now_s - float(co[k].get('firstTs') or 0) > COALESCE_SEC * 3:
+                    co.pop(k, None)
+                    changed = True
+
+            st['coalesce'] = co
+
+            for k, items in immediate.items():
+                items.sort(key=lambda x: int(x.get('orderTime') or 0))
+                log('%s 首次成交 %d 笔 → 立即推送' % (k, len(items)))
+                for i in range(0, len(items), 5):
+                    part = items[i:i + 5]
+                    push([merge_items(part)],
+                         title_suffix=('（合并 %d 笔）' % len(part)) if len(part) > 1 else '')
                     time.sleep(1.2)
+
+            for k, items in summaries:
+                log('%s 窗口到期汇总 %d 笔 → 推送汇总' % (k, len(items)))
+                push([merge_items(items)], title_suffix='（同向 %d 笔合并）' % len(items))
+                time.sleep(1.2)
+
+            if fresh:
                 last_ts = max(int(o.get('orderTime') or 0) for o in fresh)
-                seen = [key_of(o) for o in fresh[-10:]]
-                save_state({'lastTs': last_ts, 'seen': seen})
+                seen = [key_of(o) for o in fresh[-50:]]
+
+            if changed or fresh:
+                save_state({'lastTs': last_ts, 'seen': seen, 'coalesce': co})
                 last_commit = time.time()
         except Exception as e:
             err_n += 1
@@ -347,7 +457,8 @@ def main():
 
         time.sleep(POLL)
 
-    save_state({'lastTs': last_ts, 'seen': seen, 'note': 'exit'})
+    save_state({'lastTs': last_ts, 'seen': seen, 'note': 'exit',
+                'coalesce': st.get('coalesce') or {}})
     log('本次长驻结束，lastTs=%s，触发下一棒' % last_ts)
     redispatch_next()
 
