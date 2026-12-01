@@ -41,17 +41,17 @@
  "health": {
   "increase": {
    "fail": 0,
-   "lastOk": 1796083358,
+   "lastOk": 1796083707,
    "lastAlert": 0
   },
   "etf": {
-   "fail": 1,
-   "lastOk": 1796081426,
+   "fail": 0,
+   "lastOk": 1796083707,
    "lastAlert": 0
   },
   "hkma": {
    "fail": 0,
-   "lastOk": 1796083358,
+   "lastOk": 1796083707,
    "lastAlert": 0
   }
  },
