@@ -655,7 +655,15 @@ def main():
     state = load_state()
     now_ts = int(time.time())
     win = DEDUP_HOURS * 3600
-    fresh = [s for s in signals if now_ts - state.get(s['coin'] + '|' + s['side'], 0) > win]
+    # ⚠️ 2026-12-01 去重口径修正（用户反馈「一直推送同一个页面」）：
+    #    原来只按「6 小时窗口」判重，趋势没走完的币会每 6 小时被重推一次。
+    #    现在改为「按信号是否持续存在」：上一轮就在列表里的不重推，
+    #    消失后再次出现才算新信号；时间窗保留作防抖动兜底。
+    prev_active = set(state.get('_active') or [])
+    cur_keys = [s['coin'] + '|' + s['side'] for s in signals]
+    fresh = [s for s in signals
+             if (s['coin'] + '|' + s['side']) not in prev_active
+             and now_ts - state.get(s['coin'] + '|' + s['side'], 0) > win]
     res = 'none'
     if fresh:
         # 刹车提示只列本次真正推出的币，避免"保留但已推送过"的对不上
@@ -672,9 +680,21 @@ def main():
         if sent:
             for s in sent:
                 state[s['coin'] + '|' + s['side']] = now_ts
+            # 活跃集合只收「原本就在」或「本轮确实推出去」的：
+            # 推送失败的留在外面，下一轮才会被当成新信号重试（不丢包）。
+            sent_keys = {s['coin'] + '|' + s['side'] for s in sent}
+            keep_active = (prev_active & set(cur_keys)) | sent_keys
+            state['_active'] = [k for k in cur_keys if k in keep_active]
             save_state(state)
             if len(sent) < len(fresh):
                 print('部分发送成功 %d/%d，其余下轮重试' % (len(sent), len(fresh)))
+    else:
+        # 没有新信号：只在活跃集合收缩（信号消失）时落盘，
+        # 避免每 10 分钟都写一次 state.json 触发 Pages 重建。
+        shrunk = prev_active & set(cur_keys)
+        if shrunk != prev_active:
+            state['_active'] = [k for k in cur_keys if k in shrunk]
+            save_state(state)
 
     # 4) 数据源健康检查
     # 全挂时 okn=0、signals 为空，日志和「真的没信号」一模一样，用户完全看不出来。
