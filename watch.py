@@ -45,6 +45,10 @@ MAX_HOURS = float(os.environ.get('AYAO_MAX_HOURS', '5.6'))
 #   现在同币种同方向在 COALESCE_SEC 秒内的碎片成交合并成 1 条推；窗口内后续的成交不丢，
 #   等窗口到期时补一条汇总（"同向 N 笔合并"）。
 COALESCE_SEC = int(os.environ.get('AYAO_COALESCE_SEC', '180'))
+# 滑动窗口必须有上限：实测 16:45 那次平仓连着 85 笔跨了 48 分钟还没停，
+# 按纯滑动会一直不结账 → 用户除了第一条什么都收不到。到顶强制结一次。
+COALESCE_MAX = int(os.environ.get('AYAO_COALESCE_MAX', '600'))
+DASH = 'https://2047804885-ship-it.github.io/ayao-monitor/market.html'
 TOKEN = os.environ.get('WXPUSHER_TOKEN', '').strip()
 UID = os.environ.get('WXPUSHER_UID', '').strip()
 
@@ -167,14 +171,23 @@ def push(items, title_suffix=''):
         log('!! 缺少 WXPUSHER_TOKEN / WXPUSHER_UID，跳过推送')
         return False
     acts = [classify(i.get('side'), i.get('positionSide'))[0] + i.get('symbol', '') for i in items]
-    summary = '%s %d 笔: ' % (NAME, len(items)) + ' / '.join(acts[:3])
+    # 通知栏标题要能一眼区分：带上「N 笔合并」，否则 30 条长得一模一样
+    summary = ('%s %s%s' % (NAME, ' / '.join(acts[:3]), title_suffix))[:95]
+    # 链接带币种锚点，不同币种落到不同位置，不再永远是同一页
+    url = DASH
+    try:
+        sym = (items[0].get('symbol') or '').replace('USDT', '').replace('_', '')
+        if sym:
+            url = DASH + '#' + sym
+    except Exception:
+        pass
     payload = {
         'appToken': TOKEN,
         'content': build_html(items, title_suffix),
-        'summary': summary[:95],
+        'summary': summary,
         'contentType': 3,
         'uids': [UID],
-        'url': 'https://2047804885-ship-it.github.io/ayao-monitor/market.html',
+        'url': url,
     }
     try:
         req = urllib.request.Request(WXPUSH_API, data=json.dumps(payload).encode(),
@@ -391,22 +404,23 @@ def main():
             for k, items in groups.items():
                 slot = co.get(k)
                 if slot is None:
-                    co[k] = {'firstTs': now_s, 'pending': []}
+                    co[k] = {'firstTs': now_s, 'windowStart': now_s, 'pending': []}
                     immediate[k] = items
-                elif now_s - float(slot.get('firstTs') or 0) < COALESCE_SEC:
-                    slot.setdefault('pending', []).extend(items)
-                    # 滑动窗口：只要还在成交就顺延，等「停止成交 COALESCE_SEC 秒」才结账。
-                    # 否则持续平仓半小时会每 3 分钟推一条汇总，还是吵。
-                    slot['firstTs'] = now_s
-                    if len(slot['pending']) >= 200:      # 防内存膨胀，攒够先结一次
-                        summaries.append((k, list(slot['pending'])))
-                        co[k] = {'firstTs': now_s, 'pending': []}
-                    log('%s 同向碎片 %d 笔并入窗口（累计 %d），暂不推'
-                        % (k, len(items), len(co[k].get('pending') or [])))
                 else:
                     slot.setdefault('pending', []).extend(items)
-                    summaries.append((k, list(slot['pending'])))
-                    co[k] = {'firstTs': now_s, 'pending': []}
+                    # 滑动窗口：只要还在成交就把「停手计时」顺延
+                    slot['firstTs'] = now_s
+                    ws = float(slot.get('windowStart') or now_s)
+                    slot['windowStart'] = ws
+                    # 但必须有上限：连续平仓几十分钟时，到点强制结一次账，否则一条都收不到
+                    if (now_s - ws) >= COALESCE_MAX or len(slot['pending']) >= 200:
+                        summaries.append((k, list(slot['pending'])))
+                        log('%s 窗口到顶（%.0f 分钟 / %d 笔）→ 结账推送'
+                            % (k, (now_s - ws) / 60.0, len(summaries[-1][1])))
+                        co[k] = {'firstTs': now_s, 'windowStart': now_s, 'pending': []}
+                    else:
+                        log('%s 同向碎片 %d 笔并入窗口（累计 %d），暂不推'
+                            % (k, len(items), len(co[k].get('pending') or [])))
                 changed = True
 
             # ---- 本轮没有新成交、但窗口已到期的键，也要结账 ----
@@ -415,9 +429,14 @@ def main():
                     continue
                 slot = co[k]
                 pend = slot.get('pending') or []
-                if pend and now_s - float(slot.get('firstTs') or 0) >= COALESCE_SEC:
+                if not pend:
+                    continue
+                ws = float(slot.get('windowStart') or 0)
+                if (now_s - float(slot.get('firstTs') or 0) >= COALESCE_SEC
+                        or (ws and now_s - ws >= COALESCE_MAX)):
                     summaries.append((k, list(pend)))
-                    co[k] = {'firstTs': now_s, 'pending': []}
+                    log('%s 停止成交 → 结账推送 %d 笔' % (k, len(pend)))
+                    co[k] = {'firstTs': now_s, 'windowStart': now_s, 'pending': []}
                     changed = True
 
             # ---- 清理长时间空的窗口 ----
