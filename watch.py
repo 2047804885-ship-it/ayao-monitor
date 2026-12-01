@@ -48,7 +48,10 @@ COALESCE_SEC = int(os.environ.get('AYAO_COALESCE_SEC', '180'))
 # 滑动窗口必须有上限：实测 16:45 那次平仓连着 85 笔跨了 48 分钟还没停，
 # 按纯滑动会一直不结账 → 用户除了第一条什么都收不到。到顶强制结一次。
 COALESCE_MAX = int(os.environ.get('AYAO_COALESCE_MAX', '600'))
-DASH = 'https://2047804885-ship-it.github.io/ayao-monitor/market.html'
+# ⚠️ 成交推送要落到「币安跟单监控」页（index.html，有『最新交易记录』板块），
+#    原来指向 market.html（市场雷达），点开是满屏行情，跟刚平的那笔毫无关系 ——
+#    用户说的「一直推送同一个页面」就是这里指错了。
+DASH = 'https://2047804885-ship-it.github.io/ayao-monitor/index.html'
 TOKEN = os.environ.get('WXPUSHER_TOKEN', '').strip()
 UID = os.environ.get('WXPUSHER_UID', '').strip()
 
@@ -173,14 +176,8 @@ def push(items, title_suffix=''):
     acts = [classify(i.get('side'), i.get('positionSide'))[0] + i.get('symbol', '') for i in items]
     # 通知栏标题要能一眼区分：带上「N 笔合并」，否则 30 条长得一模一样
     summary = ('%s %s%s' % (NAME, ' / '.join(acts[:3]), title_suffix))[:95]
-    # 链接带币种锚点，不同币种落到不同位置，不再永远是同一页
+    # 链接落到跟单监控页（有「最新交易记录」），点开就能对上刚推的这笔
     url = DASH
-    try:
-        sym = (items[0].get('symbol') or '').replace('USDT', '').replace('_', '')
-        if sym:
-            url = DASH + '#' + sym
-    except Exception:
-        pass
     payload = {
         'appToken': TOKEN,
         'content': build_html(items, title_suffix),
