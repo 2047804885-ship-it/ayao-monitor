@@ -198,10 +198,14 @@ def is_flag_item(x):
 
 
 def pick_heavy_increase(rows):
-    """筛出重量级增减持，并按股票去重（同一只票只留最重的一条）
+    """筛出重量级增减持，按「股票 + 公告日期」去重（同票同日只留最重的一条）
 
-    ⚠️ 必须按股票去重：基金公司（如华夏基金）对同一只票会有 8 条以上
-    被动持仓变动记录，不去重会瞬间占满推送，把真正的风向标挤掉。
+    ⚠️ 2026-12-02 修正：原代码只按股票代码去重，导致跨公告日的增持被老记录一直压着。
+       实例：688037 芯源微 11-24 有 8 条华夏基金被动申赎（最大 38.8 亿），
+       把 12-01 的 6.4 亿真增持压了 37.5 小时，直到老公告过 MAX_AGE_DAYS 才推。
+       600177 雅戈尔也被 11-20 的 4.4 亿压了 7.6 天。
+       现在只在同一公告日内去重：基金公司同票同日的 8 条仍只推 1 条，
+       但不同公告日的变动互不压制。
     """
     import datetime
     cutoff = (datetime.date.today()
@@ -240,10 +244,12 @@ def pick_heavy_increase(rows):
             'isFund': any(k in str(x.get('HOLDER_NAME') or '')
                           for k in ('基金管理', '资产管理', '证券投资基金')),
         }
-        # 同一只票保留金额最大的一条（风向标优先）
-        old = best.get(code)
+        # ⚠️ 只在同一「股票 + 公告日期」内取金额最大的一条（风向标优先）。
+        #    不要跨公告日用 code 去重 —— 那会让新公告被老公告压到过期才推。
+        dedup = '%s|%s' % (code, str(x.get('NOTICE_DATE'))[:10])
+        old = best.get(dedup)
         if old is None or (item['flag'], item['amount']) > (old['flag'], old['amount']):
-            best[code] = item
+            best[dedup] = item
 
     out = list(best.values())
     # 排序：风向标 > 非基金（真金白银的产业资本）> 基金（多为ETF被动申赎）> 金额
