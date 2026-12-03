@@ -1,13 +1,219 @@
 {
- "time": "2026-12-03 10:17:30 北京时间",
- "ts": 1796264250,
+ "time": "2026-12-03 10:29:29 北京时间",
+ "ts": 1796264969,
  "scanned": 22,
  "ok": 22,
- "hitCount": 0,
- "rawHitCount": 0,
+ "hitCount": 1,
+ "rawHitCount": 1,
  "brake": null,
  "source": "gateio",
  "engine": "TA-7layer-rightside",
- "signals": [],
- "cost": 69.3
+ "signals": [
+  {
+   "coin": "TRX_USDT",
+   "side": "SHORT",
+   "confidence": 69,
+   "votes": "2/7",
+   "tradeType": "右侧",
+   "rightSide": true,
+   "grade": "C-",
+   "chanAgree": false,
+   "chanAgainst": false,
+   "voteShare": 1.0,
+   "nVoted": 2,
+   "agreeLayers": [
+    "趋势",
+    "订单流"
+   ],
+   "opposeLayers": [],
+   "neutralLayers": [
+    "动量",
+    "结构",
+    "量价",
+    "缠论",
+    "庄家"
+   ],
+   "confirm": {
+    "trend": true,
+    "volume": false,
+    "smartMoney": false
+   },
+   "counterTrend": false,
+   "trend1d": "SHORT",
+   "price": 0.2912,
+   "atrPct": 0.74,
+   "layers": [
+    {
+     "layer": "趋势",
+     "side": "SHORT",
+     "score": -4,
+     "valid": true,
+     "adx": 50.0,
+     "adxBand": "极强趋势",
+     "ema20": 0.292909,
+     "ema50": 0.297203,
+     "ema200": 0.308515,
+     "px": 0.2912,
+     "notes": [
+      "均线空头排列 EMA20<EMA50<EMA200",
+      "价格失守 EMA20",
+      "ADX 50.0（极强趋势），方向向下"
+     ],
+     "confidence": 92
+    },
+    {
+     "layer": "动量",
+     "side": "NEUTRAL",
+     "score": 2,
+     "rsi": 41.0,
+     "macdHist": 0.00083,
+     "volRatio": 0.84,
+     "volOk": false,
+     "divergence": null,
+     "notes": [
+      "MACD 柱为正（0.0008），多头动能维持",
+      "DIF 在 DEA 之上",
+      "量能仅 0.84 倍均量，动能不足"
+     ],
+     "confidence": 36
+    },
+    {
+     "layer": "结构",
+     "side": "NEUTRAL",
+     "score": 1,
+     "pctB": 0.396,
+     "res": 0.29217,
+     "sup": 0.28799,
+     "atrPct": 0.74,
+     "notes": [
+      "上方阻力 0.29217（距 0.33%，触碰 1 次）",
+      "下方支撑 0.28799（距 1.10%，触碰 1 次）",
+      "距离阻力近、支撑远，盈亏比偏空",
+      "结构上抬：更高高点 + 更高低点（HH/HL）",
+      "ATR(14) 波动 0.74% / 根，止损参考 1.11%"
+     ],
+     "confidence": 46
+    },
+    {
+     "layer": "量价",
+     "side": "NEUTRAL",
+     "score": 0,
+     "volRatio": 0.84,
+     "pxChg6": 0.48,
+     "notes": [
+      "量价中性（价格 +0.5%/量比 0.84）"
+     ],
+     "confidence": 0
+    },
+    {
+     "layer": "缠论",
+     "side": "NEUTRAL",
+     "score": 0,
+     "scoreParts": {
+      "笔": 2,
+      "中枢": -2,
+      "背驰": 0
+     },
+     "bisCount": 43,
+     "zhongshu": [
+      0.2983,
+      0.3009
+     ],
+     "notes": [
+      "当前笔：上行（0.2852→0.2922）",
+      "价格站在最后一笔上行高点附近，笔延续中",
+      "中枢区间 0.2983 ~ 0.3009",
+      "价格跌破中枢下沿（第三类卖点区）",
+      "上行反抽力度放大至前段 263%，但仍在中枢逆向段内，不计方向",
+      "缠论结论中性：笔/中枢/背驰三项互不确认"
+     ],
+     "confidence": 15
+    },
+    {
+     "layer": "订单流",
+     "side": "SHORT",
+     "score": -2,
+     "buy15": 0.403,
+     "buy60": 0.406,
+     "buy240": 0.452,
+     "notes": [
+      "主动买占比：15min 40% / 1h 41% / 4h 45%",
+      "短周期卖盘持续占优（1h 41%，15min 40%）"
+     ],
+     "confidence": 44
+    },
+    {
+     "layer": "庄家",
+     "side": "NEUTRAL",
+     "score": 2,
+     "topLs": 1.059,
+     "topChg": 0.0106,
+     "funding": -0.014,
+     "notes": [
+      "大户多单占比 106%，重仓押多",
+      "持仓减 2.5% 但价格上涨，空头平仓推动，涨势虚",
+      "主动卖出占优（taker 比 0.75）",
+      "资金费率 -0.0140%，多空成本均衡",
+      "24h 爆仓 100% 是多头被清洗，浮筹已清"
+     ],
+     "confidence": 43
+    }
+   ],
+   "smart": null,
+   "dealer": {
+    "layer": "庄家",
+    "side": "NEUTRAL",
+    "score": 2,
+    "topLs": 1.059,
+    "topChg": 0.0106,
+    "funding": -0.014,
+    "notes": [
+     "大户多单占比 106%，重仓押多",
+     "持仓减 2.5% 但价格上涨，空头平仓推动，涨势虚",
+     "主动卖出占优（taker 比 0.75）",
+     "资金费率 -0.0140%，多空成本均衡",
+     "24h 爆仓 100% 是多头被清洗，浮筹已清"
+    ],
+    "confidence": 43
+   },
+   "chan": {
+    "layer": "缠论",
+    "side": "NEUTRAL",
+    "score": 0,
+    "scoreParts": {
+     "笔": 2,
+     "中枢": -2,
+     "背驰": 0
+    },
+    "bisCount": 43,
+    "zhongshu": [
+     0.2983,
+     0.3009
+    ],
+    "notes": [
+     "当前笔：上行（0.2852→0.2922）",
+     "价格站在最后一笔上行高点附近，笔延续中",
+     "中枢区间 0.2983 ~ 0.3009",
+     "价格跌破中枢下沿（第三类卖点区）",
+     "上行反抽力度放大至前段 263%，但仍在中枢逆向段内，不计方向",
+     "缠论结论中性：笔/中枢/背驰三项互不确认"
+    ],
+    "confidence": 15
+   },
+   "of": {
+    "layer": "订单流",
+    "side": "SHORT",
+    "score": -2,
+    "buy15": 0.403,
+    "buy60": 0.406,
+    "buy240": 0.452,
+    "notes": [
+     "主动买占比：15min 40% / 1h 41% / 4h 45%",
+     "短周期卖盘持续占优（1h 41%，15min 40%）"
+    ],
+    "confidence": 44
+   }
+  }
+ ],
+ "cost": 49.1
 }
