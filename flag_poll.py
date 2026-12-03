@@ -68,6 +68,10 @@ ETF_LOOKBACK = 5
 FAIL_ALERT_STREAK = 3
 # 同一数据源告警的最短间隔（秒），防止 20 分钟一条刷屏
 ALERT_GAP = 6 * 3600
+# 数据源成功心跳（lastOk）回写共享分支的节流间隔（分钟）。
+# flag.yml 每 2 小时一轮、备份线每 2 小时一轮，取 60 分钟既能保证判活新鲜度，
+# 又不会每轮都制造一次 flag-state commit。
+HEALTH_SYNC_MIN = 60
 # 心跳回写间隔：GitHub 对 public repo 的 scheduled workflow 有「60 天无 commit
 # 自动禁用」规则。我们的 commit 只在推送成功时产生，长期无事件就会静默停摆。
 # 故每 7 天强制回写一次状态文件，制造一次 commit。
@@ -940,8 +944,15 @@ def main():
                        ('hkma', '香港金管局')):
         h = health.setdefault(src, {'fail': 0, 'lastOk': 0, 'lastAlert': 0})
         if SRC_OK[src]:
-            if int(h.get('fail') or 0) > 0:
-                health_dirty = True      # 从失败恢复，要把清零结果落盘
+            # ⚠️ 2026-12-03：lastOk 也必须落盘，不能只写本地。
+            #    原来「无新增分支」只 save_state（本地）不 push_state_to_repo，
+            #    导致共享分支的 health.lastOk 永远停在最后一次推送的时刻。
+            #    判活方（Vercel watchdog / 看门狗）读到的永远是过期心跳，
+            #    要么误判主线挂了、要么看不到数据已恢复。
+            #    这里按 HEALTH_SYNC_MIN 节流（不是每轮都写，避免 commit 风暴）。
+            old_ok = int(h.get('lastOk') or 0)
+            if int(h.get('fail') or 0) > 0 or now - old_ok >= HEALTH_SYNC_MIN * 60:
+                health_dirty = True
             h['fail'] = 0
             h['lastOk'] = now
         else:
