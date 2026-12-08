@@ -1,6 +1,6 @@
 {
- "time": "2026-12-09 00:00:40 北京时间",
- "ts": 1796745640,
+ "time": "2026-12-09 00:45:22 北京时间",
+ "ts": 1796748322,
  "scanned": 22,
  "ok": 22,
  "hitCount": 1,
@@ -12,7 +12,7 @@
   {
    "coin": "FIL_USDT",
    "side": "SHORT",
-   "confidence": 73,
+   "confidence": 74,
    "votes": "5/8",
    "tradeType": "右侧",
    "rightSide": true,
@@ -42,8 +42,8 @@
    },
    "counterTrend": false,
    "trend1d": "SHORT",
-   "price": 0.3944,
-   "atrPct": 2.71,
+   "price": 0.3954,
+   "atrPct": 2.81,
    "layers": [
     {
      "layer": "趋势",
@@ -52,10 +52,10 @@
      "valid": true,
      "adx": 44.5,
      "adxBand": "极强趋势",
-     "ema20": 0.412332,
-     "ema50": 0.445873,
-     "ema200": 0.577197,
-     "px": 0.3944,
+     "ema20": 0.412427,
+     "ema50": 0.445912,
+     "ema200": 0.577207,
+     "px": 0.3954,
      "notes": [
       "均线空头排列 EMA20<EMA50<EMA200",
       "价格失守 EMA20",
@@ -67,15 +67,15 @@
      "layer": "动量",
      "side": "NEUTRAL",
      "score": 2,
-     "rsi": 33.2,
-     "macdHist": 0.004472,
-     "volRatio": 0.52,
+     "rsi": 33.9,
+     "macdHist": 0.0046,
+     "volRatio": 0.54,
      "volOk": false,
      "divergence": null,
      "notes": [
-      "MACD 柱为正（0.0045），多头动能维持",
+      "MACD 柱为正（0.0046），多头动能维持",
       "DIF 在 DEA 之上",
-      "量能仅 0.52 倍均量，动能不足"
+      "量能仅 0.54 倍均量，动能不足"
      ],
      "confidence": 36
     },
@@ -83,16 +83,16 @@
      "layer": "结构",
      "side": "NEUTRAL",
      "score": 0,
-     "pctB": 0.239,
+     "pctB": 0.263,
      "res": 0.4088,
      "sup": 0.3896,
-     "atrPct": 2.71,
+     "atrPct": 2.81,
      "notes": [
-      "价格位于布林带下半区（%B=0.24）",
-      "上方阻力 0.4088（距 3.65%，触碰 1 次）",
-      "下方支撑 0.3896（距 1.22%，触碰 1 次）",
+      "价格位于布林带下半区（%B=0.26）",
+      "上方阻力 0.4088（距 3.39%，触碰 1 次）",
+      "下方支撑 0.3896（距 1.47%，触碰 1 次）",
       "距离支撑近、阻力远，盈亏比偏多",
-      "ATR(14) 波动 2.71% / 根，止损参考 4.06%"
+      "ATR(14) 波动 2.81% / 根，止损参考 4.21%"
      ],
      "confidence": 10
     },
@@ -100,10 +100,10 @@
      "layer": "量价",
      "side": "LONG",
      "score": 3,
-     "volRatio": 0.52,
-     "pxChg6": -3.57,
+     "volRatio": 0.54,
+     "pxChg6": -3.33,
      "notes": [
-      "缩量下跌（价格 -3.6%/量比 0.52），抛压衰竭"
+      "缩量下跌（价格 -3.3%/量比 0.54），抛压衰竭"
      ],
      "confidence": 58
     },
@@ -133,29 +133,30 @@
     {
      "layer": "订单流",
      "side": "SHORT",
-     "score": -2,
-     "buy15": 0.147,
-     "buy60": 0.374,
-     "buy240": 0.401,
+     "score": -3,
+     "buy15": 0.341,
+     "buy60": 0.252,
+     "buy240": 0.394,
      "notes": [
-      "主动买占比：15min 15% / 1h 37% / 4h 40%",
-      "短周期卖盘持续占优（1h 37%，15min 15%）"
+      "主动买占比：15min 34% / 1h 25% / 4h 39%",
+      "短周期卖盘持续占优（1h 25%，15min 34%）",
+      "1h 主动卖达 25%，单边砸盘特征"
      ],
-     "confidence": 44
+     "confidence": 60
     },
     {
      "layer": "庄家",
      "side": "SHORT",
      "score": -3,
-     "topLs": 0.79,
-     "topChg": -0.0392,
-     "funding": -0.0119,
+     "topLs": 0.795,
+     "topChg": -0.0341,
+     "funding": 0.0088,
      "notes": [
       "大户多单占比 79%，重仓押多",
-      "大户近 12h 减多 3.9 个点（82.9%→79.0%）",
-      "持仓增 3.6% 但价格下跌，空头加仓压制",
-      "主动卖出占优（taker 比 0.65）",
-      "资金费率 -0.0119%，多空成本均衡",
+      "大户近 12h 减多 3.4 个点（82.9%→79.5%）",
+      "持仓增 4.2% 但价格下跌，空头加仓压制",
+      "主动卖出占优（taker 比 0.55）",
+      "资金费率 +0.0088%，多空成本均衡",
       "24h 爆仓多空较均衡"
      ],
      "confidence": 57
@@ -163,11 +164,11 @@
    ],
    "smart": {
     "coin": "FIL_USDT",
-    "now": 0.7896417525056684,
-    "chg": -0.052000631236820305,
-    "strength": 1.272,
-    "glob": 1.8695652173913042,
-    "taker": 0.651,
+    "now": 0.794799152035658,
+    "chg": -0.04048459398305393,
+    "strength": 0.992,
+    "glob": 1.8768115942028987,
+    "taker": 0.546,
     "liqBias": -0.51,
     "side": "SHORT",
     "raw": [
@@ -929,51 +930,78 @@
      },
      {
       "time": 1796742000,
-      "lsr_taker": 0.6606955294833772,
-      "lsr_account": 1.8695652173913042,
+      "lsr_taker": 0.8935133215108653,
+      "lsr_account": 1.8516746411483254,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 5812289484,
+      "open_interest": 5839787496,
       "short_liq_usd": 0,
-      "mark_price": 0.3956,
-      "top_lsr_size": 0.7896417525056684,
-      "top_long_size": 337634726,
-      "top_short_size": 427579627,
+      "mark_price": 0.3949,
+      "top_lsr_size": 0.7967154965986512,
+      "top_long_size": 343980668,
+      "top_short_size": 431748434,
       "short_liq_amount": 0,
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 22993417.198704,
-      "top_lsr_account": 2.2285714285714286,
-      "top_long_account": 78,
-      "top_short_account": 35,
+      "open_interest_usd": 23061320.821704,
+      "top_lsr_account": 2.5806451612903225,
+      "top_long_account": 80,
+      "top_short_account": 31,
       "long_liq_usd": 0,
-      "long_taker_size": 1597723,
-      "short_taker_size": 2418244,
+      "long_taker_size": 20870996,
+      "short_taker_size": 23358349,
       "long_users": 774,
+      "short_users": 418,
+      "last_funding_rate": "-0.0001202"
+     },
+     {
+      "time": 1796745600,
+      "lsr_taker": 0.0044344136034617,
+      "lsr_account": 1.8768115942028987,
+      "long_liq_size": 0,
+      "short_liq_size": 0,
+      "open_interest": 5843645484,
+      "short_liq_usd": 0,
+      "mark_price": 0.3947,
+      "top_lsr_size": 0.794799152035658,
+      "top_long_size": 343980668,
+      "top_short_size": 432789425,
+      "short_liq_amount": 0,
+      "long_liq_amount": 0,
+      "short_liq_usd_new": 0,
+      "long_liq_usd_new": 0,
+      "open_interest_usd": 23064868.725348,
+      "top_lsr_account": 2.5806451612903225,
+      "top_long_account": 80,
+      "top_short_account": 31,
+      "long_liq_usd": 0,
+      "long_taker_size": 19308,
+      "short_taker_size": 4354127,
+      "long_users": 777,
       "short_users": 414,
-      "last_funding_rate": "-0.0001396"
+      "last_funding_rate": "-0.0001194"
      }
     ],
     "score": 3,
     "reasons": [
-     "12h 大户持仓变动 -0.052，在 22 个主流币里排前 3（1.27 倍常态波动）",
-     "大户多单占比 79.0%，本身已偏空且还在减多"
+     "12h 大户持仓变动 -0.040，在 22 个主流币里排前 3（0.99 倍常态波动）",
+     "大户多单占比 79.5%，本身已偏空且还在减多"
     ]
    },
    "dealer": {
     "layer": "庄家",
     "side": "SHORT",
     "score": -3,
-    "topLs": 0.79,
-    "topChg": -0.0392,
-    "funding": -0.0119,
+    "topLs": 0.795,
+    "topChg": -0.0341,
+    "funding": 0.0088,
     "notes": [
      "大户多单占比 79%，重仓押多",
-     "大户近 12h 减多 3.9 个点（82.9%→79.0%）",
-     "持仓增 3.6% 但价格下跌，空头加仓压制",
-     "主动卖出占优（taker 比 0.65）",
-     "资金费率 -0.0119%，多空成本均衡",
+     "大户近 12h 减多 3.4 个点（82.9%→79.5%）",
+     "持仓增 4.2% 但价格下跌，空头加仓压制",
+     "主动卖出占优（taker 比 0.55）",
+     "资金费率 +0.0088%，多空成本均衡",
      "24h 爆仓多空较均衡"
     ],
     "confidence": 57
@@ -1004,17 +1032,18 @@
    "of": {
     "layer": "订单流",
     "side": "SHORT",
-    "score": -2,
-    "buy15": 0.147,
-    "buy60": 0.374,
-    "buy240": 0.401,
+    "score": -3,
+    "buy15": 0.341,
+    "buy60": 0.252,
+    "buy240": 0.394,
     "notes": [
-     "主动买占比：15min 15% / 1h 37% / 4h 40%",
-     "短周期卖盘持续占优（1h 37%，15min 15%）"
+     "主动买占比：15min 34% / 1h 25% / 4h 39%",
+     "短周期卖盘持续占优（1h 25%，15min 34%）",
+     "1h 主动卖达 25%，单边砸盘特征"
     ],
-    "confidence": 44
+    "confidence": 60
    }
   }
  ],
- "cost": 69.7
+ "cost": 62.3
 }
