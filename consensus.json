@@ -1,13 +1,213 @@
 {
- "time": "2026-12-09 10:48:31 北京时间",
- "ts": 1796784511,
+ "time": "2026-12-09 11:00:48 北京时间",
+ "ts": 1796785248,
  "scanned": 22,
  "ok": 22,
- "hitCount": 0,
- "rawHitCount": 0,
+ "hitCount": 1,
+ "rawHitCount": 1,
  "brake": null,
  "source": "gateio",
  "engine": "TA-7layer-rightside",
- "signals": [],
- "cost": 46.3
+ "signals": [
+  {
+   "coin": "FIL_USDT",
+   "side": "SHORT",
+   "confidence": 66,
+   "votes": "2/7",
+   "tradeType": "右侧",
+   "rightSide": true,
+   "grade": "A",
+   "chanAgree": true,
+   "chanAgainst": false,
+   "voteShare": 0.667,
+   "nVoted": 3,
+   "agreeLayers": [
+    "趋势",
+    "缠论"
+   ],
+   "opposeLayers": [
+    "量价"
+   ],
+   "neutralLayers": [
+    "动量",
+    "结构",
+    "订单流",
+    "庄家"
+   ],
+   "confirm": {
+    "trend": true,
+    "volume": false,
+    "smartMoney": false
+   },
+   "counterTrend": false,
+   "trend1d": "SHORT",
+   "price": 0.387,
+   "atrPct": 2.96,
+   "layers": [
+    {
+     "layer": "趋势",
+     "side": "SHORT",
+     "score": -4,
+     "valid": true,
+     "adx": 45.1,
+     "adxBand": "极强趋势",
+     "ema20": 0.408484,
+     "ema50": 0.44168,
+     "ema200": 0.572957,
+     "px": 0.387,
+     "notes": [
+      "均线空头排列 EMA20<EMA50<EMA200",
+      "价格失守 EMA20",
+      "ADX 45.1（极强趋势），方向向下"
+     ],
+     "confidence": 92
+    },
+    {
+     "layer": "动量",
+     "side": "NEUTRAL",
+     "score": 2,
+     "rsi": 31.3,
+     "macdHist": 0.002754,
+     "volRatio": 0.65,
+     "volOk": false,
+     "divergence": null,
+     "notes": [
+      "MACD 柱为正（0.0028），多头动能维持",
+      "DIF 在 DEA 之上",
+      "量能仅 0.65 倍均量，动能不足"
+     ],
+     "confidence": 36
+    },
+    {
+     "layer": "结构",
+     "side": "NEUTRAL",
+     "score": -1,
+     "pctB": 0.008,
+     "res": 0.4088,
+     "sup": 0.3663,
+     "atrPct": 2.96,
+     "notes": [
+      "价格位于布林带下半区（%B=0.01）",
+      "上方阻力 0.4088（距 5.63%，触碰 1 次）",
+      "下方支撑 0.3663（距 5.35%，触碰 1 次）",
+      "ATR(14) 波动 2.96% / 根，止损参考 4.44%"
+     ],
+     "confidence": 28
+    },
+    {
+     "layer": "量价",
+     "side": "LONG",
+     "score": 3,
+     "volRatio": 0.65,
+     "pxChg6": -4.02,
+     "notes": [
+      "缩量下跌（价格 -4.0%/量比 0.65），抛压衰竭"
+     ],
+     "confidence": 58
+    },
+    {
+     "layer": "缠论",
+     "side": "SHORT",
+     "score": -4,
+     "scoreParts": {
+      "笔": -2,
+      "中枢": -2,
+      "背驰": 0
+     },
+     "bisCount": 59,
+     "zhongshu": [
+      0.4019,
+      0.4088
+     ],
+     "notes": [
+      "当前笔：下行（0.4088→0.3902）",
+      "价格处于最后一笔下行低点附近，笔延续中",
+      "中枢区间 0.4019 ~ 0.4088",
+      "价格跌破中枢下沿（第三类卖点区）",
+      "缠论结论看空（合计 -4/-7）"
+     ],
+     "confidence": 75
+    },
+    {
+     "layer": "订单流",
+     "side": "NEUTRAL",
+     "score": 0,
+     "buy15": 0.466,
+     "buy60": 0.466,
+     "buy240": 0.431,
+     "notes": [
+      "主动买占比：15min 47% / 1h 47% / 4h 43%"
+     ],
+     "confidence": 12
+    },
+    {
+     "layer": "庄家",
+     "side": "NEUTRAL",
+     "score": 2,
+     "topLs": 0.813,
+     "topChg": -0.0227,
+     "funding": 0.0023,
+     "notes": [
+      "大户多单占比 81%，重仓押多",
+      "持仓增 7.5% 但价格下跌，空头加仓压制",
+      "资金费率 +0.0023%，多空成本均衡",
+      "24h 爆仓 95% 是多头被清洗，浮筹已清"
+     ],
+     "confidence": 43
+    }
+   ],
+   "smart": null,
+   "dealer": {
+    "layer": "庄家",
+    "side": "NEUTRAL",
+    "score": 2,
+    "topLs": 0.813,
+    "topChg": -0.0227,
+    "funding": 0.0023,
+    "notes": [
+     "大户多单占比 81%，重仓押多",
+     "持仓增 7.5% 但价格下跌，空头加仓压制",
+     "资金费率 +0.0023%，多空成本均衡",
+     "24h 爆仓 95% 是多头被清洗，浮筹已清"
+    ],
+    "confidence": 43
+   },
+   "chan": {
+    "layer": "缠论",
+    "side": "SHORT",
+    "score": -4,
+    "scoreParts": {
+     "笔": -2,
+     "中枢": -2,
+     "背驰": 0
+    },
+    "bisCount": 59,
+    "zhongshu": [
+     0.4019,
+     0.4088
+    ],
+    "notes": [
+     "当前笔：下行（0.4088→0.3902）",
+     "价格处于最后一笔下行低点附近，笔延续中",
+     "中枢区间 0.4019 ~ 0.4088",
+     "价格跌破中枢下沿（第三类卖点区）",
+     "缠论结论看空（合计 -4/-7）"
+    ],
+    "confidence": 75
+   },
+   "of": {
+    "layer": "订单流",
+    "side": "NEUTRAL",
+    "score": 0,
+    "buy15": 0.466,
+    "buy60": 0.466,
+    "buy240": 0.431,
+    "notes": [
+     "主动买占比：15min 47% / 1h 47% / 4h 43%"
+    ],
+    "confidence": 12
+   }
+  }
+ ],
+ "cost": 50.8
 }
