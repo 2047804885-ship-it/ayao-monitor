@@ -1,6 +1,6 @@
 {
- "time": "2026-12-10 20:23:28 北京时间",
- "ts": 1796905408,
+ "time": "2026-12-10 21:15:43 北京时间",
+ "ts": 1796908543,
  "scanned": 22,
  "ok": 22,
  "hitCount": 0,
@@ -9,5 +9,5 @@
  "source": "gateio",
  "engine": "TA-7layer-rightside",
  "signals": [],
- "cost": 62.0
+ "cost": 57.8
 }
