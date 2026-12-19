@@ -1,6 +1,6 @@
 {
- "time": "2026-12-20 04:35:19 北京时间",
- "ts": 1797712519,
+ "time": "2026-12-20 04:47:49 北京时间",
+ "ts": 1797713269,
  "scanned": 22,
  "ok": 22,
  "hitCount": 2,
@@ -9,6 +9,205 @@
  "source": "gateio",
  "engine": "TA-7layer-rightside",
  "signals": [
+  {
+   "coin": "UNI_USDT",
+   "side": "LONG",
+   "confidence": 87,
+   "votes": "3/7",
+   "tradeType": "右侧",
+   "rightSide": true,
+   "grade": "B",
+   "chanAgree": true,
+   "chanAgainst": false,
+   "voteShare": 1.0,
+   "nVoted": 3,
+   "agreeLayers": [
+    "趋势",
+    "结构",
+    "缠论"
+   ],
+   "opposeLayers": [],
+   "neutralLayers": [
+    "动量",
+    "量价",
+    "订单流",
+    "庄家"
+   ],
+   "confirm": {
+    "trend": true,
+    "volume": false,
+    "smartMoney": false
+   },
+   "counterTrend": false,
+   "trend1d": "NEUTRAL",
+   "price": 4.486,
+   "atrPct": 2.26,
+   "layers": [
+    {
+     "layer": "趋势",
+     "side": "LONG",
+     "score": 3,
+     "valid": true,
+     "adx": 40.2,
+     "adxBand": "极强趋势",
+     "ema20": 4.221988,
+     "ema50": 4.072515,
+     "ema200": 4.512441,
+     "px": 4.486,
+     "notes": [
+      "短期均线上穿中期（EMA20>EMA50）",
+      "价格站上 EMA20",
+      "ADX 40.2（极强趋势），方向向上"
+     ],
+     "confidence": 74
+    },
+    {
+     "layer": "动量",
+     "side": "NEUTRAL",
+     "score": 2,
+     "rsi": 73.1,
+     "macdHist": 0.076349,
+     "volRatio": 0.86,
+     "volOk": false,
+     "divergence": null,
+     "notes": [
+      "MACD 柱为正（0.0763），多头动能维持",
+      "DIF 在 DEA 之上",
+      "量能仅 0.86 倍均量，动能不足"
+     ],
+     "confidence": 36
+    },
+    {
+     "layer": "结构",
+     "side": "LONG",
+     "score": 3,
+     "pctB": 0.851,
+     "res": 4.7015,
+     "sup": 4.362,
+     "atrPct": 2.26,
+     "notes": [
+      "价格位于布林带上半区（%B=0.85）",
+      "上方阻力 4.7015（距 4.80%，触碰 2 次）",
+      "下方支撑 4.362（距 2.76%，触碰 1 次）",
+      "结构上抬：更高高点 + 更高低点（HH/HL）",
+      "ATR(14) 波动 2.26% / 根，止损参考 3.38%"
+     ],
+     "confidence": 82
+    },
+    {
+     "layer": "量价",
+     "side": "NEUTRAL",
+     "score": 0,
+     "volRatio": 0.86,
+     "pxChg6": 3.06,
+     "notes": [
+      "量价中性（价格 +3.1%/量比 0.86）"
+     ],
+     "confidence": 0
+    },
+    {
+     "layer": "缠论",
+     "side": "LONG",
+     "score": 4,
+     "scoreParts": {
+      "笔": 2,
+      "中枢": 2,
+      "背驰": 0
+     },
+     "bisCount": 51,
+     "zhongshu": [
+      3.953,
+      4.171
+     ],
+     "notes": [
+      "当前笔：上行（3.953→4.507）",
+      "价格站在最后一笔上行高点附近，笔延续中",
+      "中枢区间 3.953 ~ 4.171",
+      "价格站上中枢上沿（第三类买点区）",
+      "缠论结论看多（合计 +4/7）"
+     ],
+     "confidence": 75
+    },
+    {
+     "layer": "订单流",
+     "side": "NEUTRAL",
+     "score": 0,
+     "buy15": 0.735,
+     "buy60": 0.576,
+     "buy240": 0.598,
+     "notes": [
+      "主动买占比：15min 73% / 1h 58% / 4h 60%"
+     ],
+     "confidence": 12
+    },
+    {
+     "layer": "庄家",
+     "side": "NEUTRAL",
+     "score": 2,
+     "topLs": 0.969,
+     "topChg": 0.0297,
+     "funding": 0.0087,
+     "notes": [
+      "大户多单占比 97%，重仓押多",
+      "持仓增 15.0% 且价格上涨，多头主动进场",
+      "资金费率 +0.0087%，多空成本均衡",
+      "24h 爆仓 99% 是空头被清洗，空头已打爆"
+     ],
+     "confidence": 43
+    }
+   ],
+   "smart": null,
+   "dealer": {
+    "layer": "庄家",
+    "side": "NEUTRAL",
+    "score": 2,
+    "topLs": 0.969,
+    "topChg": 0.0297,
+    "funding": 0.0087,
+    "notes": [
+     "大户多单占比 97%，重仓押多",
+     "持仓增 15.0% 且价格上涨，多头主动进场",
+     "资金费率 +0.0087%，多空成本均衡",
+     "24h 爆仓 99% 是空头被清洗，空头已打爆"
+    ],
+    "confidence": 43
+   },
+   "chan": {
+    "layer": "缠论",
+    "side": "LONG",
+    "score": 4,
+    "scoreParts": {
+     "笔": 2,
+     "中枢": 2,
+     "背驰": 0
+    },
+    "bisCount": 51,
+    "zhongshu": [
+     3.953,
+     4.171
+    ],
+    "notes": [
+     "当前笔：上行（3.953→4.507）",
+     "价格站在最后一笔上行高点附近，笔延续中",
+     "中枢区间 3.953 ~ 4.171",
+     "价格站上中枢上沿（第三类买点区）",
+     "缠论结论看多（合计 +4/7）"
+    ],
+    "confidence": 75
+   },
+   "of": {
+    "layer": "订单流",
+    "side": "NEUTRAL",
+    "score": 0,
+    "buy15": 0.735,
+    "buy60": 0.576,
+    "buy240": 0.598,
+    "notes": [
+     "主动买占比：15min 73% / 1h 58% / 4h 60%"
+    ],
+    "confidence": 12
+   }
+  },
   {
    "coin": "LTC_USDT",
    "side": "LONG",
@@ -42,24 +241,24 @@
    },
    "counterTrend": false,
    "trend1d": "NEUTRAL",
-   "price": 43.83,
-   "atrPct": 1.98,
+   "price": 44.04,
+   "atrPct": 2.06,
    "layers": [
     {
      "layer": "趋势",
      "side": "LONG",
      "score": 3,
      "valid": true,
-     "adx": 41.4,
+     "adx": 41.6,
      "adxBand": "极强趋势",
-     "ema20": 41.960178,
-     "ema50": 40.57766,
-     "ema200": 41.339704,
-     "px": 43.83,
+     "ema20": 41.980178,
+     "ema50": 40.585895,
+     "ema200": 41.341794,
+     "px": 44.04,
      "notes": [
       "短期均线上穿中期（EMA20>EMA50）",
       "价格站上 EMA20",
-      "ADX 41.4（极强趋势），方向向上"
+      "ADX 41.6（极强趋势），方向向上"
      ],
      "confidence": 74
     },
@@ -67,15 +266,15 @@
      "layer": "动量",
      "side": "NEUTRAL",
      "score": 2,
-     "rsi": 71.3,
-     "macdHist": 0.409831,
-     "volRatio": 0.44,
+     "rsi": 72.4,
+     "macdHist": 0.436635,
+     "volRatio": 0.45,
      "volOk": false,
      "divergence": null,
      "notes": [
-      "MACD 柱为正（0.4098），多头动能维持",
+      "MACD 柱为正（0.4366），多头动能维持",
       "DIF 在 DEA 之上",
-      "量能仅 0.44 倍均量，动能不足"
+      "量能仅 0.45 倍均量，动能不足"
      ],
      "confidence": 36
     },
@@ -83,17 +282,17 @@
      "layer": "结构",
      "side": "LONG",
      "score": 4,
-     "pctB": 0.957,
-     "res": 44.35142857142858,
-     "sup": 43.68,
-     "atrPct": 1.98,
+     "pctB": 0.991,
+     "res": 44.524,
+     "sup": 43.79,
+     "atrPct": 2.06,
      "notes": [
-      "价格位于布林带上半区（%B=0.96）",
-      "上方阻力 44.3514（距 1.19%，触碰 7 次）",
-      "下方支撑 43.68（距 0.34%，触碰 1 次）",
+      "价格位于布林带上半区（%B=0.99）",
+      "上方阻力 44.524（距 1.10%，触碰 5 次）",
+      "下方支撑 43.79（距 0.57%，触碰 2 次）",
       "距离支撑近、阻力远，盈亏比偏多",
       "结构上抬：更高高点 + 更高低点（HH/HL）",
-      "ATR(14) 波动 1.98% / 根，止损参考 2.97%"
+      "ATR(14) 波动 2.06% / 根，止损参考 3.08%"
      ],
      "confidence": 100
     },
@@ -101,11 +300,11 @@
      "layer": "量价",
      "side": "SHORT",
      "score": -5,
-     "volRatio": 0.44,
-     "pxChg6": 4.88,
+     "volRatio": 0.45,
+     "pxChg6": 5.38,
      "notes": [
-      "缩量上涨（价格 +4.9%/量比 0.44），跟风盘不足，上涨虚",
-      "量价顶背离：价格创新高但成交萎缩 51%"
+      "缩量上涨（价格 +5.4%/量比 0.45），跟风盘不足，上涨虚",
+      "量价顶背离：价格创新高但成交萎缩 50%"
      ],
      "confidence": 90
     },
@@ -136,11 +335,11 @@
      "layer": "订单流",
      "side": "NEUTRAL",
      "score": 0,
-     "buy15": 0.272,
-     "buy60": 0.486,
-     "buy240": 0.523,
+     "buy15": 0.433,
+     "buy60": 0.476,
+     "buy240": 0.513,
      "notes": [
-      "主动买占比：15min 27% / 1h 49% / 4h 52%"
+      "主动买占比：15min 43% / 1h 48% / 4h 51%"
      ],
      "confidence": 12
     },
@@ -150,12 +349,12 @@
      "score": 1,
      "topLs": 1.111,
      "topChg": 0.0713,
-     "funding": 0.0006,
+     "funding": -0.0007,
      "notes": [
       "大户多单占比 111%，重仓押多",
       "大户近 12h 加多 7.1 个点（104.0%→111.1%）",
       "主动卖出占优（taker 比 0.65）",
-      "资金费率 +0.0006%，多空成本均衡",
+      "资金费率 -0.0007%，多空成本均衡",
       "24h 爆仓 100% 是空头被清洗，空头已打爆"
      ],
      "confidence": 29
@@ -177,7 +376,7 @@
       "lsr_account": 1.6288461538461538,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27684034,
+      "open_interest": 27662216,
       "short_liq_usd": 0,
       "mark_price": 40.78,
       "top_lsr_size": 1.0397252835141961,
@@ -187,7 +386,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 112895490.652,
+      "open_interest_usd": 112806516.848,
       "top_lsr_account": 0.2121212121212121,
       "top_long_account": 21,
       "top_short_account": 99,
@@ -204,7 +403,7 @@
       "lsr_account": 1.6175908221797324,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27589012,
+      "open_interest": 27567270,
       "short_liq_usd": 0,
       "mark_price": 41.11,
       "top_lsr_size": 1.0436128976525403,
@@ -214,7 +413,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 113418428.332,
+      "open_interest_usd": 113329046.97,
       "top_lsr_account": 0.2121212121212121,
       "top_long_account": 21,
       "top_short_account": 99,
@@ -231,7 +430,7 @@
       "lsr_account": 1.5584415584415583,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27514384,
+      "open_interest": 27492700,
       "short_liq_usd": 0,
       "mark_price": 41.05,
       "top_lsr_size": 1.0665266131217765,
@@ -241,7 +440,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 112946546.32,
+      "open_interest_usd": 112857533.5,
       "top_lsr_account": 0.2371134020618557,
       "top_long_account": 23,
       "top_short_account": 97,
@@ -258,7 +457,7 @@
       "lsr_account": 1.5746268656716418,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27516676,
+      "open_interest": 27494990,
       "short_liq_usd": 0,
       "mark_price": 41.42,
       "top_lsr_size": 1.0892942959990803,
@@ -268,7 +467,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 113974071.992,
+      "open_interest_usd": 113884248.58,
       "top_lsr_account": 0.25,
       "top_long_account": 24,
       "top_short_account": 96,
@@ -285,7 +484,7 @@
       "lsr_account": 1.5805243445692885,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27572380,
+      "open_interest": 27550650,
       "short_liq_usd": 0,
       "mark_price": 41.63,
       "top_lsr_size": 1.0843466735837457,
@@ -295,7 +494,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 114783817.94,
+      "open_interest_usd": 114693355.95,
       "top_lsr_account": 0.2526315789473684,
       "top_long_account": 24,
       "top_short_account": 95,
@@ -312,7 +511,7 @@
       "lsr_account": 1.5708955223880596,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27278408,
+      "open_interest": 27256910,
       "short_liq_usd": 0,
       "mark_price": 41.92,
       "top_lsr_size": 1.0833042712662866,
@@ -322,7 +521,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 114351086.336,
+      "open_interest_usd": 114260966.72,
       "top_lsr_account": 0.2526315789473684,
       "top_long_account": 24,
       "top_short_account": 95,
@@ -339,7 +538,7 @@
       "lsr_account": 1.658252427184466,
       "long_liq_size": 0,
       "short_liq_size": 2,
-      "open_interest": 27038700,
+      "open_interest": 27017392,
       "short_liq_usd": 8.432,
       "mark_price": 42.16,
       "top_lsr_size": 1.0552923401465264,
@@ -349,7 +548,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 8.432,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 113995159.2,
+      "open_interest_usd": 113905324.672,
       "top_lsr_account": 0.2268041237113402,
       "top_long_account": 22,
       "top_short_account": 97,
@@ -366,7 +565,7 @@
       "lsr_account": 1.6771653543307088,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27007136,
+      "open_interest": 26985852,
       "short_liq_usd": 0,
       "mark_price": 41.98,
       "top_lsr_size": 1.0496421082352538,
@@ -376,7 +575,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 113375956.928,
+      "open_interest_usd": 113286606.696,
       "top_lsr_account": 0.2121212121212121,
       "top_long_account": 21,
       "top_short_account": 99,
@@ -393,7 +592,7 @@
       "lsr_account": 1.6510721247563354,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 26986598,
+      "open_interest": 26965330,
       "short_liq_usd": 0,
       "mark_price": 41.76,
       "top_lsr_size": 1.0577069265556045,
@@ -403,7 +602,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 112696033.248,
+      "open_interest_usd": 112607218.08,
       "top_lsr_account": 0.2121212121212121,
       "top_long_account": 21,
       "top_short_account": 99,
@@ -420,7 +619,7 @@
       "lsr_account": 1.625968992248062,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27093784,
+      "open_interest": 27072432,
       "short_liq_usd": 0,
       "mark_price": 42.53,
       "top_lsr_size": 1.0338777343016383,
@@ -430,7 +629,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 115229863.352,
+      "open_interest_usd": 115139053.296,
       "top_lsr_account": 0.198019801980198,
       "top_long_account": 20,
       "top_short_account": 101,
@@ -447,7 +646,7 @@
       "lsr_account": 1.6712871287128712,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27231150,
+      "open_interest": 27209690,
       "short_liq_usd": 0,
       "mark_price": 42.56,
       "top_lsr_size": 1.0308626019415288,
@@ -457,7 +656,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 115895774.4,
+      "open_interest_usd": 115804440.64,
       "top_lsr_account": 0.196078431372549,
       "top_long_account": 20,
       "top_short_account": 102,
@@ -474,7 +673,7 @@
       "lsr_account": 1.6521739130434783,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27327424,
+      "open_interest": 27305890,
       "short_liq_usd": 0,
       "mark_price": 42.5,
       "top_lsr_size": 1.030065977218099,
@@ -484,7 +683,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 116141552,
+      "open_interest_usd": 116050032.5,
       "top_lsr_account": 0.198019801980198,
       "top_long_account": 20,
       "top_short_account": 101,
@@ -501,7 +700,7 @@
       "lsr_account": 1.6140350877192982,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27450824,
+      "open_interest": 27429192,
       "short_liq_usd": 0,
       "mark_price": 42.78,
       "top_lsr_size": 1.0358175523763715,
@@ -511,7 +710,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 117434625.072,
+      "open_interest_usd": 117342083.376,
       "top_lsr_account": 0.22,
       "top_long_account": 22,
       "top_short_account": 100,
@@ -528,7 +727,7 @@
       "lsr_account": 1.6108949416342413,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27247278,
+      "open_interest": 27225804,
       "short_liq_usd": 0,
       "mark_price": 42.93,
       "top_lsr_size": 1.0395701838759277,
@@ -538,7 +737,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 116972564.454,
+      "open_interest_usd": 116880376.572,
       "top_lsr_account": 0.22,
       "top_long_account": 22,
       "top_short_account": 100,
@@ -555,7 +754,7 @@
       "lsr_account": 1.6150870406189555,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27235416,
+      "open_interest": 27213952,
       "short_liq_usd": 0,
       "mark_price": 42.84,
       "top_lsr_size": 1.0372978453419208,
@@ -565,7 +764,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 116676522.144,
+      "open_interest_usd": 116584570.368,
       "top_lsr_account": 0.2178217821782178,
       "top_long_account": 22,
       "top_short_account": 101,
@@ -582,7 +781,7 @@
       "lsr_account": 1.6153846153846154,
       "long_liq_size": 0,
       "short_liq_size": 186,
-      "open_interest": 27204284,
+      "open_interest": 27182846,
       "short_liq_usd": 806.868,
       "mark_price": 43.38,
       "top_lsr_size": 1.0387715901125851,
@@ -592,7 +791,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 806.868,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 118012183.992,
+      "open_interest_usd": 117919185.948,
       "top_lsr_account": 0.2323232323232323,
       "top_long_account": 23,
       "top_short_account": 99,
@@ -609,7 +808,7 @@
       "lsr_account": 1.613899613899614,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27332426,
+      "open_interest": 27310886,
       "short_liq_usd": 0,
       "mark_price": 43.14,
       "top_lsr_size": 1.035970145896537,
@@ -619,7 +818,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 117912085.764,
+      "open_interest_usd": 117819162.204,
       "top_lsr_account": 0.2058823529411765,
       "top_long_account": 21,
       "top_short_account": 102,
@@ -636,7 +835,7 @@
       "lsr_account": 1.6356589147286822,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27286422,
+      "open_interest": 27264918,
       "short_liq_usd": 0,
       "mark_price": 43.41,
       "top_lsr_size": 1.0493013259430244,
@@ -646,7 +845,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 118450357.902,
+      "open_interest_usd": 118357009.038,
       "top_lsr_account": 0.2222222222222222,
       "top_long_account": 22,
       "top_short_account": 99,
@@ -663,7 +862,7 @@
       "lsr_account": 1.6042471042471043,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27233874,
+      "open_interest": 27212412,
       "short_liq_usd": 0,
       "mark_price": 43.52,
       "top_lsr_size": 1.0494981345970813,
@@ -673,7 +872,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 118521819.648,
+      "open_interest_usd": 118428417.024,
       "top_lsr_account": 0.2222222222222222,
       "top_long_account": 22,
       "top_short_account": 99,
@@ -690,7 +889,7 @@
       "lsr_account": 1.5877862595419847,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27331274,
+      "open_interest": 27309734,
       "short_liq_usd": 0,
       "mark_price": 43.4,
       "top_lsr_size": 1.0449469695586018,
@@ -700,7 +899,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 118617729.16,
+      "open_interest_usd": 118524245.56,
       "top_lsr_account": 0.2222222222222222,
       "top_long_account": 22,
       "top_short_account": 99,
@@ -717,7 +916,7 @@
       "lsr_account": 1.5741444866920151,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27319340,
+      "open_interest": 27297810,
       "short_liq_usd": 0,
       "mark_price": 43.29,
       "top_lsr_size": 1.055472381446278,
@@ -727,7 +926,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 118265422.86,
+      "open_interest_usd": 118172219.49,
       "top_lsr_account": 0.2371134020618557,
       "top_long_account": 23,
       "top_short_account": 97,
@@ -744,7 +943,7 @@
       "lsr_account": 1.6320939334637965,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27330422,
+      "open_interest": 27308884,
       "short_liq_usd": 0,
       "mark_price": 43.16,
       "top_lsr_size": 1.068487603892875,
@@ -754,7 +953,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 117958101.352,
+      "open_interest_usd": 117865143.344,
       "top_lsr_account": 0.2526315789473684,
       "top_long_account": 24,
       "top_short_account": 95,
@@ -771,7 +970,7 @@
       "lsr_account": 1.6030828516377649,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27346290,
+      "open_interest": 27324740,
       "short_liq_usd": 0,
       "mark_price": 43.32,
       "top_lsr_size": 1.0671854965903032,
@@ -781,7 +980,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 118464128.28,
+      "open_interest_usd": 118370773.68,
       "top_lsr_account": 0.2526315789473684,
       "top_long_account": 24,
       "top_short_account": 95,
@@ -798,7 +997,7 @@
       "lsr_account": 1.6085271317829457,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27369106,
+      "open_interest": 27347538,
       "short_liq_usd": 0,
       "mark_price": 43.01,
       "top_lsr_size": 1.0733132883804508,
@@ -808,7 +1007,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 117714524.906,
+      "open_interest_usd": 117621760.938,
       "top_lsr_account": 0.2526315789473684,
       "top_long_account": 24,
       "top_short_account": 95,
@@ -825,7 +1024,7 @@
       "lsr_account": 1.5900383141762453,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27488066,
+      "open_interest": 27466404,
       "short_liq_usd": 0,
       "mark_price": 43.19,
       "top_lsr_size": 1.0428345743666805,
@@ -835,7 +1034,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 118720957.054,
+      "open_interest_usd": 118627398.876,
       "top_lsr_account": 0.21,
       "top_long_account": 21,
       "top_short_account": 100,
@@ -852,7 +1051,7 @@
       "lsr_account": 1.5825426944971537,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27601334,
+      "open_interest": 27579582,
       "short_liq_usd": 0,
       "mark_price": 43.29,
       "top_lsr_size": 1.0813539479598746,
@@ -862,7 +1061,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 119486174.886,
+      "open_interest_usd": 119392010.478,
       "top_lsr_account": 0.2553191489361702,
       "top_long_account": 24,
       "top_short_account": 94,
@@ -879,7 +1078,7 @@
       "lsr_account": 1.6335282651072125,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27862994,
+      "open_interest": 27841036,
       "short_liq_usd": 0,
       "mark_price": 43.02,
       "top_lsr_size": 1.0716807047455077,
@@ -889,7 +1088,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 119866600.188,
+      "open_interest_usd": 119772136.872,
       "top_lsr_account": 0.2553191489361702,
       "top_long_account": 24,
       "top_short_account": 94,
@@ -906,7 +1105,7 @@
       "lsr_account": 1.6170212765957448,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 27919304,
+      "open_interest": 27897300,
       "short_liq_usd": 0,
       "mark_price": 43.24,
       "top_lsr_size": 1.074202276550636,
@@ -916,7 +1115,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 120723070.496,
+      "open_interest_usd": 120627925.2,
       "top_lsr_account": 0.2553191489361702,
       "top_long_account": 24,
       "top_short_account": 94,
@@ -933,7 +1132,7 @@
       "lsr_account": 1.553470919324578,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 28223350,
+      "open_interest": 28201108,
       "short_liq_usd": 0,
       "mark_price": 43.63,
       "top_lsr_size": 1.1110578593254825,
@@ -943,7 +1142,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 123138476.05,
+      "open_interest_usd": 123041434.204,
       "top_lsr_account": 0.2580645161290323,
       "top_long_account": 24,
       "top_short_account": 93,
@@ -960,7 +1159,7 @@
       "lsr_account": 1.553470919324578,
       "long_liq_size": 0,
       "short_liq_size": 0,
-      "open_interest": 28225266,
+      "open_interest": 28203022,
       "short_liq_usd": 0,
       "mark_price": 43.66,
       "top_lsr_size": 1.1110469930355482,
@@ -970,7 +1169,7 @@
       "long_liq_amount": 0,
       "short_liq_usd_new": 0,
       "long_liq_usd_new": 0,
-      "open_interest_usd": 123231511.356,
+      "open_interest_usd": 123134394.052,
       "top_lsr_account": 0.2580645161290323,
       "top_long_account": 24,
       "top_short_account": 93,
@@ -994,12 +1193,12 @@
     "score": 1,
     "topLs": 1.111,
     "topChg": 0.0713,
-    "funding": 0.0006,
+    "funding": -0.0007,
     "notes": [
      "大户多单占比 111%，重仓押多",
      "大户近 12h 加多 7.1 个点（104.0%→111.1%）",
      "主动卖出占优（taker 比 0.65）",
-     "资金费率 +0.0006%，多空成本均衡",
+     "资金费率 -0.0007%，多空成本均衡",
      "24h 爆仓 100% 是空头被清洗，空头已打爆"
     ],
     "confidence": 29
@@ -1031,213 +1230,15 @@
     "layer": "订单流",
     "side": "NEUTRAL",
     "score": 0,
-    "buy15": 0.272,
-    "buy60": 0.486,
-    "buy240": 0.523,
+    "buy15": 0.433,
+    "buy60": 0.476,
+    "buy240": 0.513,
     "notes": [
-     "主动买占比：15min 27% / 1h 49% / 4h 52%"
-    ],
-    "confidence": 12
-   }
-  },
-  {
-   "coin": "UNI_USDT",
-   "side": "LONG",
-   "confidence": 74,
-   "votes": "2/7",
-   "tradeType": "右侧",
-   "rightSide": true,
-   "grade": "C-",
-   "chanAgree": false,
-   "chanAgainst": false,
-   "voteShare": 1.0,
-   "nVoted": 2,
-   "agreeLayers": [
-    "趋势",
-    "结构"
-   ],
-   "opposeLayers": [],
-   "neutralLayers": [
-    "动量",
-    "量价",
-    "缠论",
-    "订单流",
-    "庄家"
-   ],
-   "confirm": {
-    "trend": true,
-    "volume": false,
-    "smartMoney": false
-   },
-   "counterTrend": false,
-   "trend1d": "NEUTRAL",
-   "price": 4.476,
-   "atrPct": 2.25,
-   "layers": [
-    {
-     "layer": "趋势",
-     "side": "LONG",
-     "score": 3,
-     "valid": true,
-     "adx": 40.2,
-     "adxBand": "极强趋势",
-     "ema20": 4.221036,
-     "ema50": 4.072123,
-     "ema200": 4.512341,
-     "px": 4.476,
-     "notes": [
-      "短期均线上穿中期（EMA20>EMA50）",
-      "价格站上 EMA20",
-      "ADX 40.2（极强趋势），方向向上"
-     ],
-     "confidence": 74
-    },
-    {
-     "layer": "动量",
-     "side": "NEUTRAL",
-     "score": 2,
-     "rsi": 72.8,
-     "macdHist": 0.075072,
-     "volRatio": 0.86,
-     "volOk": false,
-     "divergence": null,
-     "notes": [
-      "MACD 柱为正（0.0751），多头动能维持",
-      "DIF 在 DEA 之上",
-      "量能仅 0.86 倍均量，动能不足"
-     ],
-     "confidence": 36
-    },
-    {
-     "layer": "结构",
-     "side": "LONG",
-     "score": 4,
-     "pctB": 0.842,
-     "res": 4.7015,
-     "sup": 4.362,
-     "atrPct": 2.25,
-     "notes": [
-      "价格位于布林带上半区（%B=0.84）",
-      "上方阻力 4.7015（距 5.04%，触碰 2 次）",
-      "下方支撑 4.362（距 2.55%，触碰 1 次）",
-      "距离支撑近、阻力远，盈亏比偏多",
-      "结构上抬：更高高点 + 更高低点（HH/HL）",
-      "ATR(14) 波动 2.25% / 根，止损参考 3.38%"
-     ],
-     "confidence": 100
-    },
-    {
-     "layer": "量价",
-     "side": "NEUTRAL",
-     "score": 0,
-     "volRatio": 0.86,
-     "pxChg6": 2.83,
-     "notes": [
-      "量价中性（价格 +2.8%/量比 0.86）"
-     ],
-     "confidence": 0
-    },
-    {
-     "layer": "缠论",
-     "side": "NEUTRAL",
-     "score": 2,
-     "scoreParts": {
-      "笔": 0,
-      "中枢": 2,
-      "背驰": 0
-     },
-     "bisCount": 51,
-     "zhongshu": [
-      3.953,
-      4.171
-     ],
-     "notes": [
-      "当前笔：上行（3.953→4.507）",
-      "中枢区间 3.953 ~ 4.171",
-      "价格站上中枢上沿（第三类买点区）",
-      "缠论结论中性：力度不足以确认方向（合计 +2，需 ≥3）"
-     ],
-     "confidence": 45
-    },
-    {
-     "layer": "订单流",
-     "side": "NEUTRAL",
-     "score": 0,
-     "buy15": 0.596,
-     "buy60": 0.554,
-     "buy240": 0.598,
-     "notes": [
-      "主动买占比：15min 60% / 1h 55% / 4h 60%"
-     ],
-     "confidence": 12
-    },
-    {
-     "layer": "庄家",
-     "side": "NEUTRAL",
-     "score": 2,
-     "topLs": 0.969,
-     "topChg": 0.0297,
-     "funding": 0.0082,
-     "notes": [
-      "大户多单占比 97%，重仓押多",
-      "持仓增 15.0% 且价格上涨，多头主动进场",
-      "资金费率 +0.0082%，多空成本均衡",
-      "24h 爆仓 99% 是空头被清洗，空头已打爆"
-     ],
-     "confidence": 43
-    }
-   ],
-   "smart": null,
-   "dealer": {
-    "layer": "庄家",
-    "side": "NEUTRAL",
-    "score": 2,
-    "topLs": 0.969,
-    "topChg": 0.0297,
-    "funding": 0.0082,
-    "notes": [
-     "大户多单占比 97%，重仓押多",
-     "持仓增 15.0% 且价格上涨，多头主动进场",
-     "资金费率 +0.0082%，多空成本均衡",
-     "24h 爆仓 99% 是空头被清洗，空头已打爆"
-    ],
-    "confidence": 43
-   },
-   "chan": {
-    "layer": "缠论",
-    "side": "NEUTRAL",
-    "score": 2,
-    "scoreParts": {
-     "笔": 0,
-     "中枢": 2,
-     "背驰": 0
-    },
-    "bisCount": 51,
-    "zhongshu": [
-     3.953,
-     4.171
-    ],
-    "notes": [
-     "当前笔：上行（3.953→4.507）",
-     "中枢区间 3.953 ~ 4.171",
-     "价格站上中枢上沿（第三类买点区）",
-     "缠论结论中性：力度不足以确认方向（合计 +2，需 ≥3）"
-    ],
-    "confidence": 45
-   },
-   "of": {
-    "layer": "订单流",
-    "side": "NEUTRAL",
-    "score": 0,
-    "buy15": 0.596,
-    "buy60": 0.554,
-    "buy240": 0.598,
-    "notes": [
-     "主动买占比：15min 60% / 1h 55% / 4h 60%"
+     "主动买占比：15min 43% / 1h 48% / 4h 51%"
     ],
     "confidence": 12
    }
   }
  ],
- "cost": 62.5
+ "cost": 70.7
 }
