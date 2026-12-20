@@ -1,10 +1,10 @@
 {
- "time": "2026-12-20 08:17:21 北京时间",
- "ts": 1797725841,
+ "time": "2026-12-20 08:27:39 北京时间",
+ "ts": 1797726459,
  "scanned": 22,
  "ok": 22,
- "hitCount": 2,
- "rawHitCount": 2,
+ "hitCount": 1,
+ "rawHitCount": 1,
  "brake": null,
  "source": "gateio",
  "engine": "TA-7layer-rightside",
@@ -40,8 +40,8 @@
    },
    "counterTrend": false,
    "trend1d": "NEUTRAL",
-   "price": 4.532,
-   "atrPct": 2.26,
+   "price": 4.542,
+   "atrPct": 2.25,
    "layers": [
     {
      "layer": "趋势",
@@ -50,10 +50,10 @@
      "valid": true,
      "adx": 42.2,
      "adxBand": "极强趋势",
-     "ema20": 4.257459,
-     "ema50": 4.093134,
-     "ema200": 4.512721,
-     "px": 4.532,
+     "ema20": 4.258411,
+     "ema50": 4.093526,
+     "ema200": 4.51282,
+     "px": 4.542,
      "notes": [
       "短期均线上穿中期（EMA20>EMA50）",
       "价格站上 EMA20",
@@ -65,15 +65,15 @@
      "layer": "动量",
      "side": "NEUTRAL",
      "score": 2,
-     "rsi": 73.2,
-     "macdHist": 0.073657,
-     "volRatio": 0.85,
+     "rsi": 74.1,
+     "macdHist": 0.074934,
+     "volRatio": 0.86,
      "volOk": false,
      "divergence": null,
      "notes": [
-      "MACD 柱为正（0.0737），多头动能维持",
+      "MACD 柱为正（0.0749），多头动能维持",
       "DIF 在 DEA 之上",
-      "量能仅 0.85 倍均量，动能不足"
+      "量能仅 0.86 倍均量，动能不足"
      ],
      "confidence": 36
     },
@@ -81,17 +81,17 @@
      "layer": "结构",
      "side": "LONG",
      "score": 4,
-     "pctB": 0.854,
+     "pctB": 0.864,
      "res": 4.7015,
-     "sup": 4.51,
-     "atrPct": 2.26,
+     "sup": 4.52325,
+     "atrPct": 2.25,
      "notes": [
-      "价格位于布林带上半区（%B=0.85）",
-      "上方阻力 4.7015（距 3.74%，触碰 2 次）",
-      "下方支撑 4.51（距 0.49%，触碰 2 次）",
+      "价格位于布林带上半区（%B=0.86）",
+      "上方阻力 4.7015（距 3.51%，触碰 2 次）",
+      "下方支撑 4.52325（距 0.41%，触碰 4 次）",
       "距离支撑近、阻力远，盈亏比偏多",
       "结构上抬：更高高点 + 更高低点（HH/HL）",
-      "ATR(14) 波动 2.26% / 根，止损参考 3.39%"
+      "ATR(14) 波动 2.25% / 根，止损参考 3.38%"
      ],
      "confidence": 100
     },
@@ -99,10 +99,10 @@
      "layer": "量价",
      "side": "NEUTRAL",
      "score": 0,
-     "volRatio": 0.85,
-     "pxChg6": 1.66,
+     "volRatio": 0.86,
+     "pxChg6": 1.88,
      "notes": [
-      "量价中性（价格 +1.7%/量比 0.85）"
+      "量价中性（价格 +1.9%/量比 0.86）"
      ],
      "confidence": 0
     },
@@ -133,11 +133,11 @@
      "layer": "订单流",
      "side": "NEUTRAL",
      "score": 0,
-     "buy15": 0.516,
-     "buy60": 0.519,
-     "buy240": 0.53,
+     "buy15": 0.46,
+     "buy60": 0.492,
+     "buy240": 0.522,
      "notes": [
-      "主动买占比：15min 52% / 1h 52% / 4h 53%"
+      "主动买占比：15min 46% / 1h 49% / 4h 52%"
      ],
      "confidence": 12
     },
@@ -202,220 +202,15 @@
     "layer": "订单流",
     "side": "NEUTRAL",
     "score": 0,
-    "buy15": 0.516,
-    "buy60": 0.519,
-    "buy240": 0.53,
+    "buy15": 0.46,
+    "buy60": 0.492,
+    "buy240": 0.522,
     "notes": [
-     "主动买占比：15min 52% / 1h 52% / 4h 53%"
-    ],
-    "confidence": 12
-   }
-  },
-  {
-   "coin": "LTC_USDT",
-   "side": "LONG",
-   "confidence": 75,
-   "votes": "4/7",
-   "tradeType": "右侧",
-   "rightSide": true,
-   "grade": "B",
-   "chanAgree": true,
-   "chanAgainst": false,
-   "voteShare": 0.8,
-   "nVoted": 5,
-   "agreeLayers": [
-    "趋势",
-    "动量",
-    "结构",
-    "缠论"
-   ],
-   "opposeLayers": [
-    "量价"
-   ],
-   "neutralLayers": [
-    "订单流",
-    "庄家"
-   ],
-   "confirm": {
-    "trend": true,
-    "volume": false,
-    "smartMoney": false
-   },
-   "counterTrend": false,
-   "trend1d": "NEUTRAL",
-   "price": 43.72,
-   "atrPct": 1.92,
-   "layers": [
-    {
-     "layer": "趋势",
-     "side": "LONG",
-     "score": 3,
-     "valid": true,
-     "adx": 42.7,
-     "adxBand": "极强趋势",
-     "ema20": 42.12778,
-     "ema50": 40.700884,
-     "ema200": 41.350763,
-     "px": 43.72,
-     "notes": [
-      "短期均线上穿中期（EMA20>EMA50）",
-      "价格站上 EMA20",
-      "ADX 42.7（极强趋势），方向向上"
-     ],
-     "confidence": 74
-    },
-    {
-     "layer": "动量",
-     "side": "LONG",
-     "score": 4,
-     "rsi": 69.9,
-     "macdHist": 0.366657,
-     "volRatio": 0.43,
-     "volOk": false,
-     "divergence": "bullish",
-     "notes": [
-      "MACD 柱为正（0.3667），多头动能维持",
-      "DIF 在 DEA 之上",
-      "底背离：价格创新低但 RSI 走高（68→70），下跌衰竭",
-      "量能仅 0.43 倍均量，动能不足"
-     ],
-     "confidence": 72
-    },
-    {
-     "layer": "结构",
-     "side": "LONG",
-     "score": 4,
-     "pctB": 0.883,
-     "res": 44.35142857142858,
-     "sup": 43.68,
-     "atrPct": 1.92,
-     "notes": [
-      "价格位于布林带上半区（%B=0.88）",
-      "上方阻力 44.3514（距 1.44%，触碰 7 次）",
-      "下方支撑 43.68（距 0.09%，触碰 1 次）",
-      "距离支撑近、阻力远，盈亏比偏多",
-      "结构上抬：更高高点 + 更高低点（HH/HL）",
-      "ATR(14) 波动 1.92% / 根，止损参考 2.88%"
-     ],
-     "confidence": 100
-    },
-    {
-     "layer": "量价",
-     "side": "SHORT",
-     "score": -5,
-     "volRatio": 0.43,
-     "pxChg6": 2.17,
-     "notes": [
-      "缩量上涨（价格 +2.2%/量比 0.43），跟风盘不足，上涨虚",
-      "量价顶背离：价格创新高但成交萎缩 51%"
-     ],
-     "confidence": 90
-    },
-    {
-     "layer": "缠论",
-     "side": "LONG",
-     "score": 5,
-     "scoreParts": {
-      "笔": 0,
-      "中枢": 2,
-      "背驰": 3
-     },
-     "bisCount": 52,
-     "zhongshu": [
-      40.08,
-      42.0
-     ],
-     "notes": [
-      "当前笔：下行（43.84→42.69）",
-      "中枢区间 40.08 ~ 42",
-      "价格站上中枢上沿（第三类买点区）",
-      "底背驰：本段下行力度仅为前段的 60%，动能衰竭",
-      "缠论结论看多（合计 +5/7）"
-     ],
-     "confidence": 90
-    },
-    {
-     "layer": "订单流",
-     "side": "NEUTRAL",
-     "score": 0,
-     "buy15": 0.731,
-     "buy60": 0.549,
-     "buy240": 0.455,
-     "notes": [
-      "主动买占比：15min 73% / 1h 55% / 4h 45%"
-     ],
-     "confidence": 12
-    },
-    {
-     "layer": "庄家",
-     "side": "NEUTRAL",
-     "score": 1,
-     "topLs": 1.105,
-     "topChg": 0.0205,
-     "funding": 0.0018,
-     "notes": [
-      "大户多单占比 110%，重仓押多",
-      "持仓增 2.5% 且价格上涨，多头主动进场",
-      "主动卖出占优（taker 比 0.40）",
-      "资金费率 +0.0018%，多空成本均衡",
-      "24h 爆仓 100% 是空头被清洗，空头已打爆"
-     ],
-     "confidence": 29
-    }
-   ],
-   "smart": null,
-   "dealer": {
-    "layer": "庄家",
-    "side": "NEUTRAL",
-    "score": 1,
-    "topLs": 1.105,
-    "topChg": 0.0205,
-    "funding": 0.0018,
-    "notes": [
-     "大户多单占比 110%，重仓押多",
-     "持仓增 2.5% 且价格上涨，多头主动进场",
-     "主动卖出占优（taker 比 0.40）",
-     "资金费率 +0.0018%，多空成本均衡",
-     "24h 爆仓 100% 是空头被清洗，空头已打爆"
-    ],
-    "confidence": 29
-   },
-   "chan": {
-    "layer": "缠论",
-    "side": "LONG",
-    "score": 5,
-    "scoreParts": {
-     "笔": 0,
-     "中枢": 2,
-     "背驰": 3
-    },
-    "bisCount": 52,
-    "zhongshu": [
-     40.08,
-     42.0
-    ],
-    "notes": [
-     "当前笔：下行（43.84→42.69）",
-     "中枢区间 40.08 ~ 42",
-     "价格站上中枢上沿（第三类买点区）",
-     "底背驰：本段下行力度仅为前段的 60%，动能衰竭",
-     "缠论结论看多（合计 +5/7）"
-    ],
-    "confidence": 90
-   },
-   "of": {
-    "layer": "订单流",
-    "side": "NEUTRAL",
-    "score": 0,
-    "buy15": 0.731,
-    "buy60": 0.549,
-    "buy240": 0.455,
-    "notes": [
-     "主动买占比：15min 73% / 1h 55% / 4h 45%"
+     "主动买占比：15min 46% / 1h 49% / 4h 52%"
     ],
     "confidence": 12
    }
   }
  ],
- "cost": 49.5
+ "cost": 49.2
 }
