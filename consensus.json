@@ -1,13 +1,219 @@
 {
- "time": "2026-12-31 19:56:00 北京时间",
- "ts": 1798718160,
+ "time": "2026-12-31 20:08:29 北京时间",
+ "ts": 1798718909,
  "scanned": 22,
  "ok": 22,
- "hitCount": 0,
- "rawHitCount": 0,
+ "hitCount": 1,
+ "rawHitCount": 1,
  "brake": null,
  "source": "gateio",
  "engine": "TA-7layer-rightside",
- "signals": [],
- "cost": 45.2
+ "signals": [
+  {
+   "coin": "NEAR_USDT",
+   "side": "LONG",
+   "confidence": 87,
+   "votes": "4/7",
+   "tradeType": "右侧",
+   "rightSide": true,
+   "grade": "B",
+   "chanAgree": true,
+   "chanAgainst": false,
+   "voteShare": 1.0,
+   "nVoted": 4,
+   "agreeLayers": [
+    "趋势",
+    "结构",
+    "缠论",
+    "庄家"
+   ],
+   "opposeLayers": [],
+   "neutralLayers": [
+    "动量",
+    "量价",
+    "订单流"
+   ],
+   "confirm": {
+    "trend": true,
+    "volume": false,
+    "smartMoney": true
+   },
+   "counterTrend": false,
+   "trend1d": "NEUTRAL",
+   "price": 2.6511,
+   "atrPct": 3.01,
+   "layers": [
+    {
+     "layer": "趋势",
+     "side": "LONG",
+     "score": 3,
+     "valid": true,
+     "adx": 42.2,
+     "adxBand": "极强趋势",
+     "ema20": 2.426512,
+     "ema50": 2.331049,
+     "ema200": 2.528978,
+     "px": 2.6511,
+     "notes": [
+      "短期均线上穿中期（EMA20>EMA50）",
+      "价格站上 EMA20",
+      "ADX 42.2（极强趋势），方向向上"
+     ],
+     "confidence": 74
+    },
+    {
+     "layer": "动量",
+     "side": "NEUTRAL",
+     "score": 2,
+     "rsi": 76.3,
+     "macdHist": 0.078445,
+     "volRatio": 0.97,
+     "volOk": false,
+     "divergence": null,
+     "notes": [
+      "MACD 柱为正（0.0784），多头动能维持",
+      "DIF 在 DEA 之上",
+      "量能仅 0.97 倍均量，动能不足",
+      "RSI 76 超买区"
+     ],
+     "confidence": 36
+    },
+    {
+     "layer": "结构",
+     "side": "LONG",
+     "score": 2,
+     "pctB": 0.89,
+     "res": 2.6784,
+     "sup": 2.5477,
+     "atrPct": 3.01,
+     "notes": [
+      "价格位于布林带上半区（%B=0.89）",
+      "上方阻力 2.6784（距 1.03%，触碰 1 次）",
+      "下方支撑 2.5477（距 3.90%，触碰 1 次）",
+      "距离阻力近、支撑远，盈亏比偏空",
+      "结构上抬：更高高点 + 更高低点（HH/HL）",
+      "ATR(14) 波动 3.01% / 根，止损参考 4.51%"
+     ],
+     "confidence": 64
+    },
+    {
+     "layer": "量价",
+     "side": "NEUTRAL",
+     "score": 0,
+     "volRatio": 0.97,
+     "pxChg6": 8.72,
+     "notes": [
+      "量价中性（价格 +8.7%/量比 0.97）"
+     ],
+     "confidence": 0
+    },
+    {
+     "layer": "缠论",
+     "side": "LONG",
+     "score": 4,
+     "scoreParts": {
+      "笔": 0,
+      "中枢": 2,
+      "背驰": 2
+     },
+     "bisCount": 49,
+     "zhongshu": [
+      2.2174,
+      2.2733
+     ],
+     "notes": [
+      "当前笔：上行（2.217→2.678）",
+      "中枢区间 2.217 ~ 2.273",
+      "价格站上中枢上沿（第三类买点区）",
+      "上行力度放大至前段 228%，趋势加速",
+      "缠论结论看多（合计 +4/7）"
+     ],
+     "confidence": 75
+    },
+    {
+     "layer": "订单流",
+     "side": "NEUTRAL",
+     "score": 0,
+     "buy15": 0.461,
+     "buy60": 0.451,
+     "buy240": 0.442,
+     "notes": [
+      "主动买占比：15min 46% / 1h 45% / 4h 44%"
+     ],
+     "confidence": 12
+    },
+    {
+     "layer": "庄家",
+     "side": "LONG",
+     "score": 3,
+     "topLs": 1.047,
+     "topChg": 0.1714,
+     "funding": -0.0062,
+     "notes": [
+      "大户多单占比 105%，重仓押多",
+      "大户近 12h 加多 17.1 个点（87.6%→104.7%）",
+      "持仓增 13.1% 且价格上涨，多头主动进场",
+      "主动卖出占优（taker 比 0.16）",
+      "资金费率 -0.0062%，多空成本均衡",
+      "24h 爆仓 85% 是空头被清洗，空头已打爆"
+     ],
+     "confidence": 57
+    }
+   ],
+   "smart": null,
+   "dealer": {
+    "layer": "庄家",
+    "side": "LONG",
+    "score": 3,
+    "topLs": 1.047,
+    "topChg": 0.1714,
+    "funding": -0.0062,
+    "notes": [
+     "大户多单占比 105%，重仓押多",
+     "大户近 12h 加多 17.1 个点（87.6%→104.7%）",
+     "持仓增 13.1% 且价格上涨，多头主动进场",
+     "主动卖出占优（taker 比 0.16）",
+     "资金费率 -0.0062%，多空成本均衡",
+     "24h 爆仓 85% 是空头被清洗，空头已打爆"
+    ],
+    "confidence": 57
+   },
+   "chan": {
+    "layer": "缠论",
+    "side": "LONG",
+    "score": 4,
+    "scoreParts": {
+     "笔": 0,
+     "中枢": 2,
+     "背驰": 2
+    },
+    "bisCount": 49,
+    "zhongshu": [
+     2.2174,
+     2.2733
+    ],
+    "notes": [
+     "当前笔：上行（2.217→2.678）",
+     "中枢区间 2.217 ~ 2.273",
+     "价格站上中枢上沿（第三类买点区）",
+     "上行力度放大至前段 228%，趋势加速",
+     "缠论结论看多（合计 +4/7）"
+    ],
+    "confidence": 75
+   },
+   "of": {
+    "layer": "订单流",
+    "side": "NEUTRAL",
+    "score": 0,
+    "buy15": 0.461,
+    "buy60": 0.451,
+    "buy240": 0.442,
+    "notes": [
+     "主动买占比：15min 46% / 1h 45% / 4h 44%"
+    ],
+    "confidence": 12
+   }
+  }
+ ],
+ "cost": 69.7
 }
