@@ -1,13 +1,216 @@
 {
- "time": "2027-01-01 19:58:22 北京时间",
- "ts": 1798804702,
+ "time": "2027-01-01 22:57:32 北京时间",
+ "ts": 1798815452,
  "scanned": 22,
  "ok": 22,
- "hitCount": 0,
- "rawHitCount": 0,
+ "hitCount": 1,
+ "rawHitCount": 1,
  "brake": null,
  "source": "gateio",
  "engine": "TA-7layer-rightside",
- "signals": [],
- "cost": 45.4
+ "signals": [
+  {
+   "coin": "NEAR_USDT",
+   "side": "LONG",
+   "confidence": 70,
+   "votes": "2/7",
+   "tradeType": "右侧",
+   "rightSide": true,
+   "grade": "C-",
+   "chanAgree": false,
+   "chanAgainst": false,
+   "voteShare": 1.0,
+   "nVoted": 2,
+   "agreeLayers": [
+    "趋势",
+    "结构"
+   ],
+   "opposeLayers": [],
+   "neutralLayers": [
+    "动量",
+    "量价",
+    "缠论",
+    "订单流",
+    "庄家"
+   ],
+   "confirm": {
+    "trend": true,
+    "volume": false,
+    "smartMoney": false
+   },
+   "counterTrend": false,
+   "trend1d": "NEUTRAL",
+   "price": 2.6636,
+   "atrPct": 3.76,
+   "layers": [
+    {
+     "layer": "趋势",
+     "side": "LONG",
+     "score": 3,
+     "valid": true,
+     "adx": 40.7,
+     "adxBand": "极强趋势",
+     "ema20": 2.490167,
+     "ema50": 2.379431,
+     "ema200": 2.534822,
+     "px": 2.6636,
+     "notes": [
+      "短期均线上穿中期（EMA20>EMA50）",
+      "价格站上 EMA20",
+      "ADX 40.7（极强趋势），方向向上"
+     ],
+     "confidence": 74
+    },
+    {
+     "layer": "动量",
+     "side": "NEUTRAL",
+     "score": 0,
+     "rsi": 69.2,
+     "macdHist": 0.018125,
+     "volRatio": 0.95,
+     "volOk": false,
+     "divergence": "bearish",
+     "notes": [
+      "MACD 柱为正（0.0181），多头动能维持",
+      "DIF 在 DEA 之上",
+      "顶背离：价格创新高但 RSI 走低（79→65），上涨乏力",
+      "量能仅 0.95 倍均量，动能不足"
+     ],
+     "confidence": 0
+    },
+    {
+     "layer": "结构",
+     "side": "LONG",
+     "score": 3,
+     "pctB": 0.813,
+     "res": 2.6784,
+     "sup": 2.6535,
+     "atrPct": 3.76,
+     "notes": [
+      "价格位于布林带上半区（%B=0.81）",
+      "上方阻力 2.6784（距 0.56%，触碰 1 次）",
+      "下方支撑 2.6535（距 0.38%，触碰 1 次）",
+      "结构上抬：更高高点 + 更高低点（HH/HL）",
+      "ATR(14) 波动 3.76% / 根，止损参考 5.65%"
+     ],
+     "confidence": 82
+    },
+    {
+     "layer": "量价",
+     "side": "NEUTRAL",
+     "score": 0,
+     "volRatio": 0.95,
+     "pxChg6": 4.25,
+     "notes": [
+      "量价中性（价格 +4.2%/量比 0.95）"
+     ],
+     "confidence": 0
+    },
+    {
+     "layer": "缠论",
+     "side": "NEUTRAL",
+     "score": 2,
+     "scoreParts": {
+      "笔": 0,
+      "中枢": 2,
+      "背驰": 0
+     },
+     "bisCount": 48,
+     "zhongshu": [
+      2.2174,
+      2.2733
+     ],
+     "notes": [
+      "当前笔：下行（2.698→2.466）",
+      "中枢区间 2.217 ~ 2.273",
+      "价格站上中枢上沿（第三类买点区）",
+      "下行反抽力度放大至前段 242%，但仍在中枢逆向段内，不计方向",
+      "缠论结论中性：力度不足以确认方向（合计 +2，需 ≥3）"
+     ],
+     "confidence": 45
+    },
+    {
+     "layer": "订单流",
+     "side": "NEUTRAL",
+     "score": 0,
+     "buy15": 0.418,
+     "buy60": 0.458,
+     "buy240": 0.449,
+     "notes": [
+      "主动买占比：15min 42% / 1h 46% / 4h 45%"
+     ],
+     "confidence": 12
+    },
+    {
+     "layer": "庄家",
+     "side": "NEUTRAL",
+     "score": 2,
+     "topLs": 1.024,
+     "topChg": 0.0044,
+     "funding": -0.0109,
+     "notes": [
+      "大户多单占比 102%，重仓押多",
+      "持仓减 5.1% 但价格上涨，空头平仓推动，涨势虚",
+      "主动卖出占优（taker 比 0.19）",
+      "资金费率 -0.0109%，多空成本均衡",
+      "24h 爆仓 97% 是多头被清洗，浮筹已清"
+     ],
+     "confidence": 43
+    }
+   ],
+   "smart": null,
+   "dealer": {
+    "layer": "庄家",
+    "side": "NEUTRAL",
+    "score": 2,
+    "topLs": 1.024,
+    "topChg": 0.0044,
+    "funding": -0.0109,
+    "notes": [
+     "大户多单占比 102%，重仓押多",
+     "持仓减 5.1% 但价格上涨，空头平仓推动，涨势虚",
+     "主动卖出占优（taker 比 0.19）",
+     "资金费率 -0.0109%，多空成本均衡",
+     "24h 爆仓 97% 是多头被清洗，浮筹已清"
+    ],
+    "confidence": 43
+   },
+   "chan": {
+    "layer": "缠论",
+    "side": "NEUTRAL",
+    "score": 2,
+    "scoreParts": {
+     "笔": 0,
+     "中枢": 2,
+     "背驰": 0
+    },
+    "bisCount": 48,
+    "zhongshu": [
+     2.2174,
+     2.2733
+    ],
+    "notes": [
+     "当前笔：下行（2.698→2.466）",
+     "中枢区间 2.217 ~ 2.273",
+     "价格站上中枢上沿（第三类买点区）",
+     "下行反抽力度放大至前段 242%，但仍在中枢逆向段内，不计方向",
+     "缠论结论中性：力度不足以确认方向（合计 +2，需 ≥3）"
+    ],
+    "confidence": 45
+   },
+   "of": {
+    "layer": "订单流",
+    "side": "NEUTRAL",
+    "score": 0,
+    "buy15": 0.418,
+    "buy60": 0.458,
+    "buy240": 0.449,
+    "notes": [
+     "主动买占比：15min 42% / 1h 46% / 4h 45%"
+    ],
+    "confidence": 12
+   }
+  }
+ ],
+ "cost": 65.7
 }
